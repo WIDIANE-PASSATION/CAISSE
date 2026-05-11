@@ -1,0 +1,3862 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widiane Suite & Spa - Passation de Caisse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        :root {
+            --primary: #1A2332;
+            --primary-light: #2D3B4F;
+            --secondary: #E8DCC8;
+            --secondary-light: #F2EDE3;
+            --accent: #B8963A;
+            --accent-light: #C9A84C;
+            --text: #1C1A17;
+            --text-soft: #7A7369;
+            --border: #D4C5A9;
+            --background: #FAF8F3;
+            --white: #FFFFFF;
+            --danger: #8B2A2A;
+            --danger-light: #A83838;
+            --success: #2D6B4F;
+            --space-xs: clamp(0.25rem, 0.5vw, 0.5rem);
+            --space-sm: clamp(0.5rem, 1vw, 0.75rem);
+            --space-md: clamp(0.75rem, 2vw, 1.5rem);
+            --space-lg: clamp(1rem, 3vw, 2rem);
+            --space-xl: clamp(1.5rem, 4vw, 3rem);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+        
+        body {
+            font-family: 'Jost', sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            font-weight: 300;
+            background: var(--background);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body.dark {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        .hidden { display: none !important; }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://lh3.googleusercontent.com/p/AF1QipPZQaNK_IQ9P33CVEpxfyVrMWgjJDzjqOl0hQMq=s1360-w1360-h1020-rw') center/cover no-repeat;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px 35px;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(197,160,89,0.3);
+            position: relative;
+        }
+
+        .login-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header .sub {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .login-header .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 16px 0;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .login-header .divider::before,
+        .login-header .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--accent);
+            opacity: 0.4;
+        }
+
+        .login-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: clamp(12px, 3vw, 14px) clamp(12px, 3vw, 16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: clamp(14px, 4vw, 16px);
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            background: var(--white);
+            color: var(--text);
+            transition: all 0.2s ease;
+            appearance: none;
+            min-height: 48px;
+        }
+
+        @media (max-width: 480px) {
+            input[type="text"],
+            input[type="password"],
+            input[type="number"],
+            input[type="date"],
+            select {
+                font-size: 16px; /* Prevent iOS zoom */
+            }
+        }
+
+        body.dark input[type="text"],
+        body.dark input[type="password"],
+        body.dark input[type="number"],
+        body.dark input[type="date"],
+        body.dark select {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--secondary);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(184,150,58,0.15);
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: 'Jost', sans-serif;
+            font-size: clamp(0.75rem, 2.5vw, 0.85rem);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            min-width: 48px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (max-width: 480px) {
+            .btn {
+                padding: 12px 20px;
+                width: 100%;
+            }
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--secondary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-primary:hover { background: var(--primary-light); }
+        
+        .btn-success {
+            background: var(--accent);
+            color: var(--white);
+        }
+        
+        .btn-success:hover { background: var(--accent-light); }
+
+        .btn-small {
+            padding: 10px 18px;
+            font-size: 0.75rem;
+            min-height: 36px;
+        }
+        
+        .btn-icon {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-icon:hover {
+            background: var(--secondary-light);
+            border-color: var(--primary);
+        }
+        
+        body.dark .btn-icon {
+            border-color: var(--primary-light);
+            color: var(--secondary);
+        }
+        
+        body.dark .btn-icon:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            border: 1px solid var(--danger);
+        }
+        
+        .btn-danger:hover { background: var(--danger-light); }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-secondary:hover { background: var(--secondary-light); }
+        
+        body.dark .btn-secondary {
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        /* Toast notification */
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            z-index: 9999;
+            transition: transform 0.3s ease;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            white-space: nowrap;
+        }
+        #toast.show { transform: translateX(-50%) translateY(0); }
+        #toast.success { border-left-color: var(--success); }
+        #toast.error { border-left-color: var(--danger); }
+
+        .error {
+            color: var(--danger);
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 12px;
+            display: none;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(12px, 3vw, 18px) var(--space-md);
+            background: var(--primary);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            min-height: 56px;
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px var(--space-sm);
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .logo-title {
+                font-size: clamp(1rem, 4vw, 1.3rem);
+            }
+            .header-right {
+                gap: 6px;
+            }
+            .user-badge {
+                padding: 4px 8px;
+                font-size: 0.65rem;
+            }
+        }
+
+        .logo-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .user-badge {
+            background: rgba(201,168,76,0.15);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            padding: 0 var(--space-md);
+            background: var(--secondary-light);
+            overflow-x: auto;
+            border-bottom: 1px solid var(--border);
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            position: sticky;
+            top: 60px;
+            z-index: 99;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .tabs {
+                padding: 0 var(--space-sm);
+                top: 56px;
+            }
+        }
+
+        body.dark .tabs { background: #1a1a1a; border-color: #333; }
+
+        .tab {
+            padding: 16px 20px;
+            background: none;
+            border: none;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .tab:hover { color: var(--primary); }
+        body.dark .tab:hover { color: var(--secondary); }
+
+        .content {
+            padding: var(--space-md);
+            max-width: min(1200px, 95vw);
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (max-width: 480px) {
+            .content {
+                padding: var(--space-sm);
+            }
+        }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: var(--space-sm);
+                border-radius: var(--radius-sm);
+            }
+        }
+
+        body.dark .card {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: 0.02em;
+        }
+
+        body.dark .card h2 { color: var(--secondary); }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        @media (max-width: 480px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .stat-box {
+                padding: var(--space-sm);
+            }
+            .stat-box .value {
+                font-size: clamp(1.1rem, 5vw, 1.5rem);
+            }
+        }
+
+        .stat-box {
+            background: var(--secondary);
+            padding: 20px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        body.dark .stat-box { background: var(--primary-light); }
+
+        .stat-box .label {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .stat-box .value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 0.85rem;
+        }
+
+        th {
+            padding: 12px 14px;
+            text-align: left;
+            background: var(--primary);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--secondary-light);
+            color: var(--text);
+        }
+
+        tr:hover td { background: var(--secondary); }
+
+        body.dark tr:hover td { background: var(--primary-light); }
+        
+        body.dark td {
+            border-color: var(--primary);
+            color: var(--secondary);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 2px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .badge-indiv { background: var(--secondary-light); color: var(--primary); border: 1px solid var(--accent); }
+        .badge-groupe { background: var(--primary); color: var(--accent); }
+        .badge-gratuit { background: rgba(45,107,79,0.1); color: var(--success); border: 1px solid var(--success); }
+        .badge-pay { background: rgba(139,42,42,0.08); color: var(--danger); border: 1px solid rgba(192,57,43,0.3); }
+        .badge-pending { background: rgba(201,168,76,0.1); color: var(--accent); border: 1px solid var(--accent); }
+        .badge-validated { background: rgba(45,107,79,0.1); color: var(--success); border: 1px solid var(--success); }
+
+        .total-display {
+            background: var(--primary);
+            padding: 20px 24px;
+            border-radius: 4px;
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .total-display::before {
+            content: 'TOTAL';
+            display: block;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 6px;
+        }
+
+        .total-display span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .mobile-cards { display: none; }
+
+        .m-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        body.dark .m-card {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .m-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            background: var(--primary);
+            gap: 8px;
+        }
+
+        .m-card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .m-card-total {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: white;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .m-card-body {
+            padding: 14px 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 16px;
+        }
+
+        .m-field { display: flex; flex-direction: column; gap: 2px; }
+
+        .m-field-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            font-weight: 500;
+        }
+
+        .m-field-value {
+            font-size: 0.95rem;
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        body.dark .m-field-value { color: var(--secondary); }
+
+        .m-field-value strong { font-weight: 600; color: var(--primary); }
+
+        body.dark .m-field-value strong { color: #eee; }
+
+        .m-card-footer {
+            padding: 12px 16px;
+            border-top: 1px solid var(--secondary-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--secondary);
+        }
+
+        body.dark .m-card-footer { background: #222; }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+        }
+
+        .checkbox-label input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .desktop-table { display: none; }
+            .mobile-cards { display: block; }
+            
+            header { flex-direction: column; gap: 10px; }
+            .header-right { flex-wrap: wrap; justify-content: center; }
+        }
+
+        
+        /* Micro-interactions et effets innovants */
+
+        /* Ripple effect for buttons */
+        .btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Card lift effect */
+        .card {
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Smooth page transitions */
+        .section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Skeleton loading for data */
+        .skeleton {
+            background: linear-gradient(90deg, var(--secondary-light) 25%, var(--secondary) 50%, var(--secondary-light) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: var(--radius-sm);
+        }
+
+        /* Toast amélioré */
+        #toast {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: rgba(26, 35, 50, 0.95);
+        }
+
+        /* Badge hover effect */
+        .badge {
+            transition: transform 0.2s ease;
+        }
+
+        .badge:hover {
+            transform: scale(1.05);
+        }
+
+        /* Form focus states améliorés */
+        input:focus, select:focus {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(184,150,58,0.15);
+        }
+
+        /* Stat box counter animation */
+        .stat-box .value {
+            transition: color 0.3s ease;
+        }
+
+        .stat-box:hover .value {
+            color: var(--accent-light);
+        }
+
+        /* Mobile-specific improvements */
+        @media (max-width: 480px) {
+            /* Larger touch targets */
+            .tab {
+                padding: 14px 16px;
+                min-height: 48px;
+            }
+
+            /* Better spacing */
+            .form-row {
+                gap: 12px;
+            }
+
+            /* Improved mobile cards */
+            .m-card {
+                margin-bottom: 12px;
+            }
+
+            .m-card-header {
+                padding: 12px 14px;
+            }
+
+            .m-card-body {
+                padding: 12px 14px;
+                gap: 8px 12px;
+            }
+
+            /* Better form labels */
+            .form-group label {
+                font-size: 0.7rem;
+                margin-bottom: 6px;
+            }
+
+            /* Improved checkbox */
+            .checkbox-label {
+                padding: 8px 0;
+                min-height: 48px;
+            }
+        }
+
+        /* Safe area for notched phones */
+        @supports (padding-top: env(safe-area-inset-top)) {
+            header {
+                padding-top: max(18px, env(safe-area-inset-top));
+            }
+            .content {
+                padding-bottom: max(24px, env(safe-area-inset-bottom));
+            }
+        }
+
+        /* Dark mode improvements */
+        body.dark .card {
+            background: rgba(45, 59, 79, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        body.dark .m-card {
+            background: rgba(45, 59, 79, 0.9);
+        }
+
+        
+        /* Pull to refresh indicator */
+        .ptr-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            z-index: 99;
+        }
+
+        .ptr-indicator.show {
+            transform: translateY(0);
+        }
+
+        .ptr-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scroll progress indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            z-index: 101;
+            transition: width 0.1s ease;
+            width: 0%;
+        }
+
+        
+        /* Bottom Navigation for Mobile */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+        }
+
+        .bottom-nav-items {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.65rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+            border: none;
+            background: none;
+            cursor: pointer;
+            min-height: 48px;
+            min-width: 48px;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--accent);
+        }
+
+        .bottom-nav-item:hover {
+            color: var(--accent);
+        }
+
+        .bottom-nav-icon {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            line-height: 1;
+            background: rgba(255,255,255,0.1);
+            padding: 4px 6px;
+            border-radius: 3px;
+            margin-bottom: 2px;
+            min-width: 28px;
+            text-align: center;
+        }
+
+        .bottom-nav-item.active .bottom-nav-icon {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .bottom-nav {
+                display: block;
+            }
+            .content {
+                padding-bottom: calc(70px + env(safe-area-inset-bottom));
+            }
+            .tabs {
+                display: none;
+            }
+        }
+
+        
+        /* Shimmer loading effect */
+        .shimmer {
+            background: linear-gradient(90deg, var(--secondary-light) 25%, var(--secondary) 50%, var(--secondary-light) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: var(--radius-sm);
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        
+        /* Floating Action Button Menu Moderne */
+        .fab-menu {
+            position: relative;
+            display: inline-block;
+        }
+
+        .fab-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .fab-btn:hover {
+            background: var(--accent-light);
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        .fab-btn:active {
+            transform: scale(0.95);
+        }
+
+        .fab-lines {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: var(--primary);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .fab-lines::before,
+        .fab-lines::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .fab-lines::before {
+            top: -6px;
+        }
+
+        .fab-lines::after {
+            top: 6px;
+        }
+
+        .fab-menu.open .fab-lines {
+            background: transparent;
+        }
+
+        .fab-menu.open .fab-lines::before {
+            top: 0;
+            transform: rotate(45deg);
+        }
+
+        .fab-menu.open .fab-lines::after {
+            top: 0;
+            transform: rotate(-45deg);
+        }
+
+        .fab-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 8px 0;
+            min-width: 180px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(0.95);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            border: 1px solid var(--border);
+        }
+
+        .fab-menu.open .fab-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .fab-item {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text);
+            transition: all 0.2s ease;
+            text-align: left;
+            min-height: 44px;
+        }
+
+        .fab-item:hover {
+            background: var(--secondary-light);
+            color: var(--accent);
+        }
+
+        .fab-item.fab-danger {
+            color: var(--danger);
+            border-top: 1px solid var(--border);
+            margin-top: 4px;
+        }
+
+        .fab-item.fab-danger:hover {
+            background: rgba(139,42,42,0.08);
+            color: var(--danger);
+        }
+
+        .fab-label {
+            flex: 1;
+        }
+
+        /* Overlay pour fermer le menu */
+        .fab-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 50;
+        }
+
+        .fab-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @media (max-width: 480px) {
+            .fab-dropdown {
+                position: fixed;
+                top: auto;
+                bottom: calc(70px + env(safe-area-inset-bottom));
+                right: 16px;
+                left: 16px;
+                min-width: auto;
+                border-radius: var(--radius-lg);
+            }
+
+            .fab-item {
+                padding: 16px 20px;
+                font-size: 0.85rem;
+                justify-content: center;
+            }
+        }
+
+        @media print {
+            @page { size: A4 portrait; margin: 15mm; }
+            
+            body { background: white !important; color: #1A2332 !important; }
+            body.dark { background: white !important; color: #1A2332 !important; }
+            
+            header, .tabs, .btn, .form-group, .checkbox-label, .m-card-footer button { display: none !important; }
+            .card { break-inside: avoid; border: 1px solid #D4C5A9 !important; box-shadow: none !important; background: white !important; }
+            body.dark .card { background: white !important; border-color: #D4C5A9 !important; }
+            
+            .desktop-table { display: table !important; }
+            .mobile-cards { display: none !important; }
+            
+            table { font-size: 0.75rem; }
+            th { background: #1A2332 !important; color: #D4C5A9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            td { color: #1A2332 !important; border-color: #D4C5A9 !important; }
+            
+            .badge { border: 1px solid #333 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .badge-indiv { background: #F2EDE3 !important; color: #1A2332 !important; }
+            .badge-groupe { background: #1A2332 !important; color: #B8963A !important; }
+            .badge-gratuit { background: rgba(45,107,79,0.1) !important; color: #2D6B4F !important; }
+            .badge-pay { background: rgba(139,42,42,0.08) !important; color: #8B2A2A !important; }
+            .badge-pending { background: rgba(184,150,58,0.1) !important; color: #B8963A !important; }
+            .badge-validated { background: rgba(45,107,79,0.1) !important; color: #2D6B4F !important; }
+            
+            .total-display { background: #1A2332 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .total-display span { color: #B8963A !important; }
+            
+            .stat-box { background: #FAF8F3 !important; }
+            .stat-box .value { color: #B8963A !important; }
+        }
+
+        .fade-in { animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-up {
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .settings-link {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .settings-link:hover { text-decoration: underline; }
+
+        #printModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        #printModal.show { display: flex; }
+
+        #printModalContent {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            overflow-y: auto;
+            max-height: 90vh;
+            color: #333;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        #printModalContent h1 {
+            font-size: 1.8rem;
+            color: #1A2332;
+            border-bottom: 3px solid #B8963A;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        #printModalContent h2 {
+            font-size: 1.3rem;
+            color: #1A2332;
+            margin: 20px 0 10px;
+            border-bottom: 1px solid #B8963A;
+            padding-bottom: 5px;
+        }
+
+        #printModalContent table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        #printModalContent th {
+            background: #1A2332;
+            color: #B8963A;
+            padding: 8px;
+            text-align: left;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        #printModalContent td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            color: #333;
+        }
+
+        #printModalActions {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1001;
+        }
+
+        #printModalActions .btn {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        /* ===== FEEDBACK / VALIDATIONS CARDS ===== */
+        .feedback-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .feedback-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        body.dark .feedback-card {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .feedback-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            background: var(--primary);
+            gap: 10px;
+        }
+
+        .feedback-card-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .feedback-type-badge {
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .feedback-room {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .feedback-total {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .feedback-card-body {
+            padding: 14px 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 20px;
+        }
+
+        @media (max-width: 480px) {
+            .feedback-card-body {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px 14px;
+            }
+        }
+
+        .feedback-field {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .feedback-field-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            font-weight: 500;
+        }
+
+        .feedback-field-value {
+            font-size: 0.92rem;
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        body.dark .feedback-field-value { color: var(--secondary); }
+
+        .feedback-validator {
+            color: var(--accent) !important;
+            font-weight: 600 !important;
+        }
+
+        /* ===== MOBILE STATS GRID AMÉLIORÉ ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        @media (min-width: 600px) {
+            .stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .stat-box {
+                padding: 14px 10px;
+            }
+            .stat-box .value {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ===== MOBILE DASHBOARD FILTER ===== */
+        @media (max-width: 600px) {
+            .dashboard-filter-row {
+                display: flex;
+                gap: 10px;
+                align-items: flex-end;
+            }
+            .dashboard-filter-row .form-group {
+                flex: 1;
+                margin-bottom: 0;
+            }
+        }
+
+        /* ===== SECTION HEADERS MOBILE ===== */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            margin-bottom: 0 !important;
+        }
+
+        /* ===== CLIENTS SECTION MOBILE ===== */
+        .clients-group {
+            background: var(--secondary-light);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+        }
+
+        body.dark .clients-group {
+            background: rgba(255,255,255,0.04);
+            border-color: var(--primary);
+        }
+
+        .clients-group-title {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .clients-group-icon {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .clients-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* ===== PREFAC LIST MOBILE ===== */
+        .prefac-mobile-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+        }
+
+        body.dark .prefac-mobile-card {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .prefac-mobile-card-header {
+            background: var(--primary);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .prefac-mobile-card-nom {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .prefac-mobile-card-body {
+            padding: 12px 16px;
+        }
+
+        .prefac-compte-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .prefac-compte-value {
+            font-size: 0.95rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        body.dark .prefac-compte-value { color: var(--secondary); }
+
+        /* ===== PROFORMA LIST MOBILE ===== */
+        .proforma-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+        }
+
+        body.dark .proforma-card {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .proforma-card-inner {
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .proforma-card-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .proforma-card-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        body.dark .proforma-card-title { color: var(--secondary); }
+
+        .proforma-card-date {
+            font-size: 0.75rem;
+            color: var(--text-soft);
+        }
+
+        .proforma-card-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        /* ===== CARD TITLE WITH BORDER ===== */
+        .card-title-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-title-bar::before {
+            content: '';
+            width: 4px;
+            height: 1.5rem;
+            background: var(--accent);
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .card-title-bar h2 {
+            margin-bottom: 0 !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div id="adminLogin">
+                <div class="login-header">
+                    <div class="sub">Widiane Suite & Spa</div>
+                    <div class="divider">|</div>
+                    <h1>Administrateur</h1>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="adminPassword" placeholder="Entrer le mot de passe">
+                </div>
+                <button class="btn btn-primary" onclick="loginAdmin()" style="width: 100%;">Connexion</button>
+                <p class="error" id="adminError">Mot de passe incorrect</p>
+                <a class="settings-link" onclick="showPasswordSettings()">Changer mot de passe</a>
+                <a class="settings-link" onclick="showDataManagement()">Gestion des donnees</a>
+                <div style="margin-top: 20px; text-align: center;">
+                    <a class="settings-link" onclick="showLogin('cashier')">Acces Caissier(e)</a>
+                </div>
+            </div>
+
+            <div id="cashierLogin" class="hidden">
+                <div class="login-header">
+                    <div class="sub">Widiane Suite & Spa</div>
+                    <div class="divider">|</div>
+                    <h1>Caissier(e)</h1>
+                </div>
+                <div class="form-group">
+                    <label>Caissier(e)</label>
+                    <select id="cashierSelect">
+                        <option value="BILAL">BILAL</option>
+                        <option value="OUMAIMA">OUMAIMA</option>
+                        <option value="SOUMIA">SOUMIA</option>
+                        <option value="FATIMZEHRA">FATIMZEHRA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="cashierPassword" placeholder="Entrer le mot de passe">
+                </div>
+                <button class="btn btn-primary" onclick="loginCashier()" style="width: 100%;">Connexion</button>
+                <p class="error" id="cashierError">Mot de passe incorrect</p>
+                <a class="settings-link" onclick="showLogin('admin')">Retour Administrateur</a>
+            </div>
+
+            <div id="passwordSettings" class="hidden">
+                <div class="login-header">
+                    <h1>Changer Mot de Passe</h1>
+                </div>
+                <div class="form-group">
+                    <label>Caissier(e)</label>
+                    <select id="settingsUser">
+                        <option value="BILAL">BILAL</option>
+                        <option value="OUMAIMA">OUMAIMA</option>
+                        <option value="SOUMIA">SOUMIA</option>
+                        <option value="FATIMZEHRA">FATIMZEHRA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe actuel</label>
+                    <input type="password" id="currentPassword" placeholder="Mot de passe actuel">
+                </div>
+                <div class="form-group">
+                    <label>Nouveau mot de passe</label>
+                    <input type="password" id="newPassword" placeholder="Nouveau mot de passe">
+                </div>
+                <div class="form-group">
+                    <label>Confirmer</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirmer">
+                </div>
+                <button class="btn btn-primary" onclick="updatePassword()" style="width: 100%;">Mettre a jour</button>
+                <p class="error" id="settingsMsg"></p>
+                <a class="settings-link" onclick="showLogin('admin')">Retour</a>
+            </div>
+
+            <div id="dataManagement" class="hidden">
+                <div class="login-header">
+                    <h1>Gestion des Donnees</h1>
+                </div>
+                <p style="text-align: center; color: var(--text-soft); margin-bottom: 20px; font-size: 0.85rem;">
+                    Exporter ou importer les donnees de l'application
+                </p>
+                <button class="btn btn-success" onclick="exportData()" style="width: 100%; margin-bottom: 12px;">
+                    Exporter les donnees
+                </button>
+                <button class="btn btn-primary" onclick="document.getElementById('importFile').click()" style="width: 100%; margin-bottom: 12px;">
+                    Importer les donnees
+                </button>
+                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(this)">
+                <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+                    <p style="text-align: center; color: var(--text-soft); margin-bottom: 12px; font-size: 0.8rem;">
+                        Ou charger les donnees d'exemple:
+                    </p>
+                    <button class="btn btn-small" onclick="loadSampleData()" style="width: 100%;">
+                        Charger les donnees d'exemple
+                    </button>
+                </div>
+                <p class="error" id="dataMsg" style="color: #22c55e;"></p>
+                <a class="settings-link" onclick="showLogin('admin')">Retour</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MAIN APP -->
+        <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Pull to Refresh Indicator -->
+    <div class="ptr-indicator" id="ptrIndicator">
+        <div class="ptr-spinner"></div>
+        Actualisation...
+    </div>
+
+        <!-- BOTTOM NAVIGATION (Mobile) -->
+    <nav class="bottom-nav hidden" id="bottomNav">
+        <div class="bottom-nav-items">
+            <button class="bottom-nav-item active" onclick="showSection('dashboard')" data-section="dashboard">
+                <span class="bottom-nav-icon">ACC</span>
+                <span>Accueil</span>
+            </button>
+            <button class="bottom-nav-item" onclick="showSection('validations')" data-section="validations">
+                <span class="bottom-nav-icon">VAL</span>
+                <span>Validations</span>
+            </button>
+            <button class="bottom-nav-item" onclick="showSection('clients')" data-section="clients">
+                <span class="bottom-nav-icon">CLI</span>
+                <span>Clients</span>
+            </button>
+            <button class="bottom-nav-item" onclick="showSection('prefac')" data-section="prefac">
+                <span class="bottom-nav-icon">PRE</span>
+                <span>Pre-fac</span>
+            </button>
+            <button class="bottom-nav-item" onclick="showSection('proforma')" data-section="proforma">
+                <span class="bottom-nav-icon">PRO</span>
+                <span>Proforma</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mainApp" class="hidden">
+        <header>
+            <div class="logo">
+                <div class="logo-title">Passation de Caisse</div>
+                <div class="logo-sub">Widiane Suite & Spa</div>
+            </div>
+            <div class="header-right">
+                <span class="user-badge" id="userDisplay"></span>
+                <div class="fab-menu" id="fabMenu">
+                    <button class="fab-btn" onclick="toggleFabMenu()" title="Menu">
+                        <span class="fab-lines"></span>
+                    </button>
+                    <div class="fab-dropdown" id="fabDropdown">
+                        <button class="fab-item" onclick="openPrintModal(); toggleFabMenu();">
+                            <span class="fab-label">Imprimer / PDF</span>
+                        </button>
+                        <button class="fab-item" onclick="toggleDarkMode(); toggleFabMenu();">
+                            <span class="fab-label">Mode Sombre</span>
+                        </button>
+                        <button class="fab-item fab-danger" onclick="logout(); toggleFabMenu();">
+                            <span class="fab-label">Deconnexion</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Tabs for Admin -->
+        <div class="tabs" id="adminTabs">
+            <button class="tab active" onclick="showSection('saisie')">Saisie Repas</button>
+            <button class="tab" onclick="showSection('historique')">Historique</button>
+            <button class="tab" onclick="showSection('validations')">Validations</button>
+            <button class="tab" onclick="showSection('clients')">Clients</button>
+            <button class="tab" onclick="showSection('prefac')">Pre-fac</button>
+            <button class="tab" onclick="showSection('rapport')">Rapport</button>
+            <button class="tab" onclick="showSection('proforma')">PROFORMA</button>
+        </div>
+        
+        <!-- Tabs for Caissier(e) -->
+        <div class="tabs hidden" id="cashierTabs">
+            <button class="tab active" onclick="showSection('dashboard')">Dashboard</button>
+            <button class="tab" onclick="showSection('validations')">Validations</button>
+            <button class="tab" onclick="showSection('clients')">Clients</button>
+            <button class="tab" onclick="showSection('prefac')">Pre-fac</button>
+            <button class="tab" onclick="showSection('proforma')">PROFORMA</button>
+        </div>
+        
+        <!-- CONTENT SECTIONS -->
+        <div class="content">
+            <!-- SAISIE (ADMIN ONLY) -->
+            <div id="saisie" class="section active">
+                <div class="tabs">
+                    <button class="tab active" onclick="showSaisieType('individuel')">Individuel</button>
+                    <button class="tab" onclick="showSaisieType('groupe')">Groupe</button>
+                </div>
+                
+                <!-- Individuel -->
+                <div id="saisieIndividuel" class="section active">
+                    <div class="card fade-in">
+                        <h2>Saisie Individuel</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="indDate">
+                            </div>
+                            <div class="form-group">
+                                <label>Numero Chambre</label>
+                                <input type="text" id="indRoom" placeholder="Ex: 101">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Point de Vente</label>
+                                <select id="indPoint">
+                                    <option value="">Choisir...</option>
+                                    <option value="La Veranda">La Veranda</option>
+                                    <option value="Bistro du Lac">Bistro du Lac</option>
+                                    <option value="Safran">Safran</option>
+                                    <option value="Azawan">Azawan</option>
+                                    <option value="Mayda">Mayda</option>
+                                    <option value="Le Gorge">Le Gorge</option>
+                                    <option value="Salle Seminaire">Salle Seminaire</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Repas</label>
+                                <select id="indMeal">
+                                    <option value="">Choisir...</option>
+                                    <option value="Petit-dejeuner">Petit-dejeuner</option>
+                                    <option value="Dejeuner">Dejeuner</option>
+                                    <option value="Diner">Diner</option>
+                                    <option value="Pause cafe">Pause cafe</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Categorie Food</label>
+                                <select id="indFoodCat">
+                                    <option value="">Choisir...</option>
+                                    <option value="Demi Pension">Demi Pension</option>
+                                    <option value="Pension Complete">Pension Complete</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Prix Repas (DH)</label>
+                                <input type="number" id="indPrice" placeholder="Prix repas" oninput="calcIndTotal()">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Package Boisson</label>
+                                <select id="indBeveragePackage" onchange="toggleIndBeverage()">
+                                    <option value="">Choisir...</option>
+                                    <option value="Soft">Soft</option>
+                                    <option value="Alcool">Alcool</option>
+                                    <option value="Soft + Alcool">Soft + Alcool</option>
+                                    <option value="Sunset">Sunset</option>
+                                    <option value="Remise 25%">Remise 25%</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="indBeveragePriceGroup" style="display:none;">
+                                <label>Prix Boisson (DH)</label>
+                                <input type="number" id="indBeveragePrice" placeholder="Prix boisson" oninput="calcIndTotal()">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre Personnes</label>
+                                <input type="number" id="indPeople" value="1" oninput="calcIndTotal()">
+                            </div>
+                            <div class="form-group" style="display: flex; align-items: center; padding-top: 28px;">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="indGratuit" onchange="calcIndTotal()">
+                                    Gratuit
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Commentaire (pour Gratuit)</label>
+                            <input type="text" id="indComment" placeholder="Ex: Client VIP, Offert maison, etc.">
+                        </div>
+                        <div class="total-display">
+                            <span><span id="indTotal">0</span> DH</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveIndividuel()">Enregistrer</button>
+                    </div>
+                </div>
+                
+                <!-- Groupe -->
+                <div id="saisieGroupe" class="section">
+                    <div class="card">
+                        <h2>Saisie Groupe</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="grpDate">
+                            </div>
+                            <div class="form-group">
+                                <label>Nom du Groupe</label>
+                                <input type="text" id="grpName" placeholder="Nom du groupe">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Point de Vente</label>
+                                <select id="grpPoint">
+                                    <option value="">Choisir...</option>
+                                    <option value="La Veranda">La Veranda</option>
+                                    <option value="Bistro du Lac">Bistro du Lac</option>
+                                    <option value="Safran">Safran</option>
+                                    <option value="Azawan">Azawan</option>
+                                    <option value="Mayda">Mayda</option>
+                                    <option value="Le Gorge">Le Gorge</option>
+                                    <option value="Salle Seminaire">Salle Seminaire</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Repas</label>
+                                <select id="grpMeal">
+                                    <option value="">Choisir...</option>
+                                    <option value="Petit-dejeuner">Petit-dejeuner</option>
+                                    <option value="Dejeuner">Dejeuner</option>
+                                    <option value="Diner">Diner</option>
+                                    <option value="Pause cafe">Pause cafe</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Categorie Food</label>
+                                <select id="grpFoodCat">
+                                    <option value="">Choisir...</option>
+                                    <option value="BB">BB</option>
+                                    <option value="Demi Pension">Demi Pension</option>
+                                    <option value="Pension Complete">Pension Complete</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Guide DP</label>
+                                <input type="text" id="grpGuide" placeholder="Nom du guide">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Package Boisson</label>
+                                <select id="grpBeveragePackage" onchange="toggleGrpBeverage()">
+                                    <option value="">Choisir...</option>
+                                    <option value="Soft">Soft</option>
+                                    <option value="Alcool">Alcool</option>
+                                    <option value="Soft + Alcool">Soft + Alcool</option>
+                                    <option value="Sunset">Sunset</option>
+                                    <option value="Remise 25%">Remise 25%</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="grpBeveragePriceGroup" style="display:none;">
+                                <label>Prix Boisson (DH)</label>
+                                <input type="number" id="grpBeveragePrice" placeholder="Prix boisson" oninput="calcGrpTotal()">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre Personnes</label>
+                                <input type="number" id="grpPeople" value="0" oninput="calcGrpTotal()">
+                            </div>
+                            <div class="form-group">
+                                <label>Prix Repas (DH)</label>
+                                <input type="number" id="grpPrice" placeholder="Prix repas" oninput="calcGrpTotal()">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group" style="display: flex; align-items: center;">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="grpGratuit" onchange="calcGrpTotal()">
+                                    Gratuit
+                                </label>
+                            </div>
+                        </div>
+                        <div class="total-display">
+                            <span><span id="grpTotal">0</span> DH</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveGroupe()">Enregistrer</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h2>Groupes Enregistres</h2>
+                        <table id="grpTable" class="desktop-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Groupe</th>
+                                    <th>Nbre</th>
+                                    <th>Point</th>
+                                    <th>Repas</th>
+                                    <th>Gratuit</th>
+                                    <th>Guide</th>
+                                    <th>Cat Food</th>
+                                    <th>Boisson</th>
+                                    <th>Prix Repas</th>
+                                    <th>Prix Boisson</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HISTORIQUE (ADMIN ONLY) -->
+            <div id="historique" class="section">
+                <div class="card">
+                    <h2>Historique des Repas</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Filtrer par date</label>
+                            <input type="date" id="histDate" onchange="loadHistorique()">
+                        </div>
+                        <div class="form-group">
+                            <label>Type</label>
+                            <select id="histType" onchange="loadHistorique()">
+                                <option value="">Tous</option>
+                                <option value="individuel">Individuel</option>
+                                <option value="groupe">Groupe</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-small" onclick="loadHistorique()">Actualiser</button>
+                    <table id="histTable" class="desktop-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Chambre/Groupe</th>
+                                <th>Point</th>
+                                <th>Repas</th>
+                                <th>Gratuit</th>
+                                <th>Guide/Commentaire</th>
+                                <th>Cat Food</th>
+                                <th>Boisson</th>
+                                <th>Prix Repas</th>
+                                <th>Prix Boisson</th>
+                                <th>Nbre</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- DASHBOARD (CASHIER) -->
+            <div id="dashboard" class="section">
+                <div class="card">
+                    <div class="card-title-bar"><h2>Résumé du Jour</h2></div>
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="label">Individuel</div>
+                            <div class="value" id="totalInd">0 DH</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">Groupe</div>
+                            <div class="value" id="totalGrp">0 DH</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">Total</div>
+                            <div class="value" id="totalGeneral">0 DH</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">Repas</div>
+                            <div class="value" id="nbRepas">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title-bar"><h2>Répartition du Chiffre d'Affaires</h2></div>
+                    <canvas id="revenueChart" style="max-width: 400px; margin: 0 auto;"></canvas>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title-bar"><h2>Filtrer par Date</h2></div>
+                    <div class="dashboard-filter-row form-row">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="filterDate" onchange="loadDashboard()">
+                        </div>
+                    </div>
+                    <button class="btn btn-small" onclick="loadDashboard()" style="margin-top:4px;">↻ Actualiser</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title-bar"><h2>Individuels</h2></div>
+                    <table id="indTable" class="desktop-table">
+                        <thead>
+                            <tr>
+                                <th>Chambre</th>
+                                <th>Point</th>
+                                <th>Repas</th>
+                                <th>Gratuit</th>
+                                <th>Commentaire</th>
+                                <th>Boisson</th>
+                                <th>Prix Repas</th>
+                                <th>Prix Boisson</th>
+                                <th>Nbre</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div id="indMobileCards" class="mobile-cards"></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title-bar"><h2>Groupes</h2></div>
+                    <table id="grpTableDash" class="desktop-table">
+                        <thead>
+                            <tr>
+                                <th>Groupe</th>
+                                <th>Nbre</th>
+                                <th>Point</th>
+                                <th>Repas</th>
+                                <th>Gratuit</th>
+                                <th>Guide</th>
+                                <th>Cat Food</th>
+                                <th>Boisson</th>
+                                <th>Prix Repas</th>
+                                <th>Prix Boisson</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div id="grpMobileCards" class="mobile-cards"></div>
+                </div>
+            </div>
+            
+            <!-- VALIDATIONS (BOTH) -->
+            <div id="validations" class="section">
+                <div class="card">
+                    <div class="section-header">
+                        <div class="card-title-bar" style="margin-bottom:0;"><h2>Validations Récentes</h2></div>
+                        <button class="btn btn-small" onclick="loadFeedback()">↻ Actualiser</button>
+                    </div>
+                    <div id="feedbackList" style="margin-top: 18px;"></div>
+                </div>
+            </div>
+
+            <!-- CLIENTS SECTION -->
+            <div id="clients" class="section">
+                <div class="card fade-in">
+                    <div class="card-title-bar"><h2>Nombre des Clients</h2></div>
+                    <div class="form-row" style="max-width:280px;">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="clientDate" onchange="loadClients()">
+                        </div>
+                    </div>
+
+                    <div class="clients-group">
+                        <div class="clients-group-title"><span class="clients-group-icon"></span>Clients Arrivés</div>
+                        <div class="clients-row">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label>Adultes</label>
+                                <input type="number" id="clientArrivedAdult" min="0" placeholder="0">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label>Enfants</label>
+                                <input type="number" id="clientArrivedChild" min="0" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clients-group">
+                        <div class="clients-group-title"><span class="clients-group-icon"></span>Clients Internes</div>
+                        <div class="clients-row">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label>Adultes</label>
+                                <input type="number" id="clientInternesAdult" min="0" placeholder="0">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label>Enfants</label>
+                                <input type="number" id="clientInternesChild" min="0" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clients-group">
+                        <div class="clients-group-title"><span class="clients-group-icon"></span>Petit-Déjeuner</div>
+                        <div class="clients-row">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label>Adultes</label>
+                                <input type="number" id="clientPDJAdult" min="0" placeholder="0">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label>Enfants</label>
+                                <input type="number" id="clientPDJChild" min="0" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clients-group">
+                        <div class="clients-group-title"><span class="clients-group-icon"></span>Déjeuner</div>
+                        <div class="clients-row">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label>Adultes</label>
+                                <input type="number" id="clientDejeunerAdult" min="0" placeholder="0">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label>Enfants</label>
+                                <input type="number" id="clientDejeunerChild" min="0" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clients-group">
+                        <div class="clients-group-title"><span class="clients-group-icon"></span>Dîner</div>
+                        <div class="clients-row">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label>Adultes</label>
+                                <input type="number" id="clientDinerAdult" min="0" placeholder="0">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label>Enfants</label>
+                                <input type="number" id="clientDinerChild" min="0" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="saveClientBtn" onclick="saveClients()" style="width:100%;margin-top:8px;">Enregistrer</button>
+                </div>
+            </div>
+
+            <!-- PRE-FAC SECTION -->
+            <div id="prefac" class="section">
+                <div class="card">
+                    <div class="card-title-bar"><h2>Pre-fac</h2></div>
+                    <div id="prefacForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nom Groupe</label>
+                                <input type="text" id="prefacNom" placeholder="Nom du groupe">
+                            </div>
+                            <div class="form-group">
+                                <label>Compte ou Chambre</label>
+                                <input type="text" id="prefacCompte" placeholder="Compte ou numero chambre">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="savePrefacBtn" onclick="savePrefac()">Ajouter</button>
+                    </div>
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card-title-bar"><h2>Liste Pre-fac</h2></div>
+                        <table id="prefacTable" class="desktop-table">
+                            <thead>
+                                <tr>
+                                    <th>Nom Groupe</th>
+                                    <th>Compte ou Chambre</th>
+                                    <th id="prefacActionsHeader">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <div id="prefacMobileCards" class="mobile-cards"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RAPPORT SECTION -->
+            <div id="rapport" class="section">
+                <div class="card fade-in">
+                    <h2>Generer un Rapport Detaille</h2>
+                    <p style="color: var(--text-soft); font-size: 0.85rem; margin-bottom: 20px;">
+                        Generez un rapport complet base sur les donnees enregistrees. Le rapport inclut les repas, les clients, et les validations.
+                    </p>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date du rapport</label>
+                            <input type="date" id="rapportDate" onchange="genererRapport()">
+                        </div>
+                        <div class="form-group">
+                            <label>Type de rapport</label>
+                            <select id="rapportType" onchange="genererRapport()">
+                                <option value="complet">Complet</option>
+                                <option value="repas">Repas seulement</option>
+                                <option value="clients">Clients seulement</option>
+                                <option value="validations">Validations seulement</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="genererRapport()" style="margin-bottom: 20px;">
+                        Actualiser le rapport
+                    </button>
+                    
+                    <button class="btn btn-success" onclick="window.print()" style="margin-bottom: 20px; margin-left: 10px;">
+                        Imprimer
+                    </button>
+                    
+                    <button class="btn btn-secondary" onclick="downloadRapportPDF()" style="margin-bottom: 20px; margin-left: 10px;">
+                        Telecharger PDF
+                    </button>
+                    
+                    <div id="rapportContent">
+                        <!-- Le rapport sera genere ici -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFORMA DES GROUPES SECTION -->
+            <div id="proforma" class="section">
+                <div class="card fade-in">
+                    <div class="card-title-bar"><h2>PROFORMA DES GROUPES</h2></div>
+                    <p style="color: var(--text-soft); font-size: 0.85rem; margin-bottom: 20px;">
+                        Telechargez les fichiers PDF des proforma des groupes. L'administrateur peut ajouter de nouveaux fichiers.
+                    </p>
+                    
+                    <!-- Admin: Upload form -->
+                    <div id="proformaUploadForm" class="hidden" style="margin-bottom: 30px; padding: 20px; border: 1px solid var(--border); border-radius: 4px;">
+                        <h3 style="margin-bottom: 15px;">Ajouter un Proforma</h3>
+                        <div class="form-group">
+                            <label>Titre du fichier</label>
+                            <input type="text" id="proformaTitre" placeholder="Ex: Proforma Groupe A - Janvier 2026">
+                        </div>
+                        <div class="form-group">
+                            <label>Fichier PDF</label>
+                            <input type="file" id="proformaFile" accept=".pdf">
+                        </div>
+                        <button class="btn btn-success" onclick="uploadProforma()" style="margin-top: 8px;">Ajouter le fichier</button>
+                        <div id="proformaMsg" style="display:none; margin-top:10px;"></div>
+                    </div>
+                    
+                    <!-- Toggle upload form for admin -->
+                    <button class="btn btn-primary" id="toggleProformaBtn" onclick="toggleProformaUpload()" style="margin-bottom: 20px;">
+                        Afficher formulaire d'ajout
+                    </button>
+                    
+                    <!-- List of Proforma files -->
+                    <div id="proformaList">
+                        <!-- Files will be listed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRINT MODAL FOR A4 PDF -->
+    <div id="printModal">
+        <div id="printModalContent">
+            <!-- Content will be generated here -->
+        </div>
+        <div id="printModalActions">
+            <button class="btn btn-success" onclick="downloadPDF()">Telecharger PDF</button>
+            <button class="btn btn-primary" onclick="printFromModal()">Imprimer</button>
+            <button class="btn btn-danger" onclick="closePrintModal()">Fermer</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentUser = '';
+        let userRole = '';
+        let darkMode = false;
+        const ADMIN_PASSWORD = '54321';
+        let revenueChart = null;
+        let editPrefacIndex = null;
+        let editRecordIndex = null;
+
+        function showToast(msg, type = 'success') {
+            let toast = document.getElementById('toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'toast';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = msg;
+            toast.className = type;
+            toast.classList.add('show');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function initApp() {
+            const saved = localStorage.getItem('widiane_darkMode');
+            if (saved !== null) {
+                darkMode = saved === 'true';
+            } else {
+                darkMode = false;
+            }
+            document.body.classList.toggle('dark', darkMode);
+            // Set today's date as default for date inputs
+            const today = new Date().toISOString().split('T')[0];
+            const dateInputs = ['indDate', 'grpDate', 'clientDate', 'histDate', 'rapportDate', 'filterDate'];
+            dateInputs.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = today;
+            });
+            showLogin('cashier');
+        }
+
+        function showLogin(type) {
+            document.getElementById('adminLogin').classList.add('hidden');
+            document.getElementById('cashierLogin').classList.add('hidden');
+            document.getElementById('passwordSettings').classList.add('hidden');
+            document.getElementById('dataManagement').classList.add('hidden');
+            
+            if (type === 'admin') {
+                document.getElementById('adminLogin').classList.remove('hidden');
+            } else {
+                document.getElementById('cashierLogin').classList.remove('hidden');
+            }
+        }
+        
+        function showPasswordSettings() {
+            document.getElementById('adminLogin').classList.add('hidden');
+            document.getElementById('cashierLogin').classList.add('hidden');
+            document.getElementById('passwordSettings').classList.remove('hidden');
+            document.getElementById('dataManagement').classList.add('hidden');
+            const msg = document.getElementById('settingsMsg');
+            if (msg) msg.style.display = 'none';
+        }
+
+        function showDataManagement() {
+            document.getElementById('adminLogin').classList.add('hidden');
+            document.getElementById('cashierLogin').classList.add('hidden');
+            document.getElementById('passwordSettings').classList.add('hidden');
+            document.getElementById('dataManagement').classList.remove('hidden');
+        }
+
+        function loginAdmin() {
+            const pwd = document.getElementById('adminPassword').value;
+            if (pwd === ADMIN_PASSWORD) {
+                userRole = 'admin';
+                currentUser = 'ADMIN';
+                showMainApp();
+            } else {
+                document.getElementById('adminError').style.display = 'block';
+            }
+        }
+
+        function loginCashier() {
+            const user = document.getElementById('cashierSelect').value;
+            const pwd = document.getElementById('cashierPassword').value;
+            const users = getCashierUsers();
+            
+            if (user && users[user] === pwd) {
+                userRole = 'cashier';
+                currentUser = user;
+                showMainApp();
+            } else {
+                document.getElementById('cashierError').style.display = 'block';
+            }
+        }
+
+        function getCashierUsers() {
+            try {
+                return JSON.parse(localStorage.getItem('widiane_users') || '{"BILAL":"12345","OUMAIMA":"12345","SOUMIA":"12345","FATIMZEHRA":"12345"}');
+            } catch(e) {
+                return {"BILAL":"12345","OUMAIMA":"12345","SOUMIA":"12345","FATIMZEHRA":"12345"};
+            }
+        }
+
+        function updatePassword() {
+            const user = document.getElementById('settingsUser').value;
+            const currentPwd = document.getElementById('currentPassword').value;
+            const newPwd = document.getElementById('newPassword').value;
+            const confirmPwd = document.getElementById('confirmPassword').value;
+            const msg = document.getElementById('settingsMsg');
+            
+            if (!currentPwd) {
+                msg.textContent = 'Veuillez entrer le mot de passe actuel';
+                msg.style.color = '#ef4444';
+                msg.style.display = 'block';
+                return;
+            }
+            
+            const users = getCashierUsers();
+            if (users[user] !== currentPwd) {
+                msg.textContent = 'Mot de passe actuel incorrect';
+                msg.style.color = '#ef4444';
+                msg.style.display = 'block';
+                return;
+            }
+            
+            if (newPwd.length < 4) {
+                msg.textContent = 'Mot de passe trop court';
+                msg.style.color = '#ef4444';
+                msg.style.display = 'block';
+                return;
+            }
+            if (newPwd !== confirmPwd) {
+                msg.textContent = 'Les nouveaux mots de passe ne correspondent pas';
+                msg.style.color = '#ef4444';
+                msg.style.display = 'block';
+                return;
+            }
+            
+            users[user] = newPwd;
+            localStorage.setItem('widiane_users', JSON.stringify(users));
+            msg.textContent = 'Mot de passe mis a jour!';
+            msg.style.color = '#22c55e';
+            msg.style.display = 'block';
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+
+        function showMainApp() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            const userDisplay = document.getElementById('userDisplay');
+            if (userDisplay) userDisplay.textContent = currentUser;
+            
+            // Afficher la bottom nav apres login
+            const bottomNav = document.getElementById('bottomNav');
+            if (bottomNav) bottomNav.classList.remove('hidden');
+            
+            if (userRole === 'admin') {
+                document.getElementById('adminTabs').classList.remove('hidden');
+                document.getElementById('cashierTabs').classList.add('hidden');
+                showSection('saisie');
+            } else {
+                document.getElementById('adminTabs').classList.add('hidden');
+                document.getElementById('cashierTabs').classList.remove('hidden');
+                const saveClientBtn = document.getElementById('saveClientBtn');
+                const prefacForm = document.getElementById('prefacForm');
+                const prefacActionsHeader = document.getElementById('prefacActionsHeader');
+                if (saveClientBtn) saveClientBtn.classList.add('hidden');
+                if (prefacForm) prefacForm.classList.add('hidden');
+                if (prefacActionsHeader) prefacActionsHeader.classList.add('hidden');
+                showSection('dashboard');
+            }
+        }
+
+        function logout() {
+            currentUser = '';
+            userRole = '';
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            // Cacher la bottom nav au logout
+            const bottomNav = document.getElementById('bottomNav');
+            if (bottomNav) bottomNav.classList.add('hidden');
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('cashierPassword').value = '';
+            showLogin('admin');
+        }
+
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            document.body.classList.toggle('dark', darkMode);
+        }
+
+        function toggleFabMenu() {
+            const menu = document.getElementById('fabMenu');
+            if (menu) {
+                menu.classList.toggle('open');
+            }
+            // Gérer l'overlay
+            let overlay = document.getElementById('fabOverlay');
+            if (menu && menu.classList.contains('open')) {
+                if (!overlay) {
+                    overlay = document.createElement('div');
+                    overlay.id = 'fabOverlay';
+                    overlay.className = 'fab-overlay';
+                    overlay.onclick = function() {
+                        toggleFabMenu();
+                    };
+                    document.body.appendChild(overlay);
+                }
+                setTimeout(() => overlay.classList.add('show'), 10);
+            } else if (overlay) {
+                overlay.classList.remove('show');
+                setTimeout(() => {
+                    if (overlay && overlay.parentNode) {
+                        overlay.parentNode.removeChild(overlay);
+                    }
+                }, 300);
+            }
+        }
+
+        // Fermer le FAB menu en cliquant à l'extérieur
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('fabMenu');
+            if (menu && menu.classList.contains('open') && !menu.contains(e.target)) {
+                toggleFabMenu();
+            }
+        });
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.content > .section').forEach(s => s.classList.remove('active'));
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) targetSection.classList.add('active');
+            
+            const allTabs = document.querySelectorAll('.tabs');
+            allTabs.forEach(tabContainer => {
+                if (!tabContainer.classList.contains('hidden')) {
+                    tabContainer.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    const activeTab = tabContainer.querySelector(`.tab[onclick*="${sectionId}"]`);
+                    if (activeTab) activeTab.classList.add('active');
+                }
+            });
+            
+            if (sectionId === 'historique') loadHistorique();
+            if (sectionId === 'validations') loadFeedback();
+            if (sectionId === 'clients') loadClients();
+            if (sectionId === 'prefac') loadPrefac();
+            if (sectionId === 'dashboard') loadDashboard();
+            if (sectionId === 'rapport') genererRapport();
+            if (sectionId === 'saisie') loadGroupes();
+            if (sectionId === 'proforma') loadProforma();
+        }
+
+        function showSaisieType(type) {
+            document.getElementById('saisieIndividuel').classList.remove('active');
+            document.getElementById('saisieGroupe').classList.remove('active');
+            const target = document.getElementById('saisie' + type.charAt(0).toUpperCase() + type.slice(1));
+            if (target) target.classList.add('active');
+        }
+
+        function toggleIndBeverage() {
+            const pkg = document.getElementById('indBeveragePackage').value;
+            document.getElementById('indBeveragePriceGroup').style.display = pkg ? 'block' : 'none';
+        }
+
+        function toggleGrpBeverage() {
+            const pkg = document.getElementById('grpBeveragePackage').value;
+            document.getElementById('grpBeveragePriceGroup').style.display = pkg ? 'block' : 'none';
+        }
+
+        function calcIndTotal() {
+            const gratuit = document.getElementById('indGratuit').checked;
+            const price = gratuit ? 0 : (parseFloat(document.getElementById('indPrice').value) || 0);
+            const bevPrice = parseFloat(document.getElementById('indBeveragePrice').value) || 0;
+            const people = parseFloat(document.getElementById('indPeople').value) || 1;
+            document.getElementById('indTotal').textContent = ((price + bevPrice) * people).toFixed(2);
+        }
+
+        function calcGrpTotal() {
+            const gratuit = document.getElementById('grpGratuit').checked;
+            const price = gratuit ? 0 : (parseFloat(document.getElementById('grpPrice').value) || 0);
+            const bevPrice = parseFloat(document.getElementById('grpBeveragePrice').value) || 0;
+            const people = parseFloat(document.getElementById('grpPeople').value) || 0;
+            document.getElementById('grpTotal').textContent = ((price + bevPrice) * people).toFixed(2);
+        }
+
+        function saveIndividuel() {
+            const people = parseInt(document.getElementById('indPeople').value) || 1;
+            const gratuit = document.getElementById('indGratuit').checked;
+            const mealPrice = gratuit ? 0 : (parseFloat(document.getElementById('indPrice').value) || 0);
+            const bevPrice = parseFloat(document.getElementById('indBeveragePrice').value) || 0;
+            
+            const data = {
+                type: 'individuel',
+                date: document.getElementById('indDate').value,
+                room: document.getElementById('indRoom').value,
+                point: document.getElementById('indPoint').value,
+                meal: document.getElementById('indMeal').value,
+                foodCat: document.getElementById('indFoodCat').value,
+                gratuit: gratuit,
+                comment: document.getElementById('indComment').value,
+                beveragePackage: document.getElementById('indBeveragePackage').value,
+                beveragePrice: bevPrice,
+                people: people,
+                mealPrice: mealPrice,
+                total: ((mealPrice + bevPrice) * people).toFixed(2)
+            };
+            
+            if (!data.room || !data.point || (!data.mealPrice && !gratuit)) {
+                showToast('Veuillez remplir les champs obligatoires', 'error');
+                return;
+            }
+            
+            const sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+            
+            if (editRecordIndex !== null && editRecordIndex !== undefined) {
+                sales[editRecordIndex] = data;
+                editRecordIndex = null;
+            } else {
+                sales.push(data);
+            }
+            
+            localStorage.setItem('widiane_sales', JSON.stringify(sales));
+            
+            showToast('Enregistré ! Total: ' + data.total + ' DH');
+            document.getElementById('indRoom').value = '';
+            document.getElementById('indComment').value = '';
+            document.getElementById('indPrice').value = '';
+            document.getElementById('indBeveragePrice').value = '';
+            document.getElementById('indTotal').textContent = '0';
+            loadHistorique();
+            loadGroupes();
+        }
+
+        function saveGroupe() {
+            const people = parseInt(document.getElementById('grpPeople').value) || 0;
+            const gratuit = document.getElementById('grpGratuit').checked;
+            const mealPrice = gratuit ? 0 : (parseFloat(document.getElementById('grpPrice').value) || 0);
+            const bevPrice = parseFloat(document.getElementById('grpBeveragePrice').value) || 0;
+            const total = ((mealPrice + bevPrice) * people).toFixed(2);
+            
+            const data = {
+                type: 'groupe',
+                date: document.getElementById('grpDate').value,
+                room: document.getElementById('grpName').value,
+                point: document.getElementById('grpPoint').value,
+                meal: document.getElementById('grpMeal').value,
+                foodCat: document.getElementById('grpFoodCat').value,
+                gratuit: gratuit,
+                guide: document.getElementById('grpGuide').value,
+                beveragePackage: document.getElementById('grpBeveragePackage').value,
+                beveragePrice: bevPrice,
+                people: people,
+                mealPrice: mealPrice,
+                total: total
+            };
+            
+            if (!data.room || !data.point || !people || (!data.mealPrice && !gratuit)) {
+                showToast('Veuillez remplir les champs obligatoires', 'error');
+                return;
+            }
+            
+            const sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+            
+            if (editRecordIndex !== null && editRecordIndex !== undefined) {
+                sales[editRecordIndex] = data;
+                editRecordIndex = null;
+            } else {
+                sales.push(data);
+            }
+            
+            localStorage.setItem('widiane_sales', JSON.stringify(sales));
+            
+            showToast('Enregistré ! Total: ' + total + ' DH');
+            document.getElementById('grpName').value = '';
+            document.getElementById('grpGuide').value = '';
+            document.getElementById('grpPeople').value = '';
+            document.getElementById('grpPrice').value = '';
+            document.getElementById('grpBeveragePrice').value = '';
+            document.getElementById('grpTotal').textContent = '0';
+            loadGroupes();
+            loadHistorique();
+        }
+
+        function loadGroupes() {
+            try {
+                const sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+                const groupes = sales.filter(s => s.type === 'groupe');
+                const tbody = document.querySelector('#grpTable tbody');
+                if (tbody) {
+                    tbody.innerHTML = groupes.map(g => `
+                        <tr>
+                            <td>${g.date || ''}</td>
+                            <td><span class="badge badge-groupe">${g.room || ''}</span></td>
+                            <td>${g.people || 0}</td>
+                            <td>${g.point || ''}</td>
+                            <td>${g.meal || ''}</td>
+                            <td><span class="badge ${g.gratuit ? 'badge-gratuit' : 'badge-pay'}">${g.gratuit ? 'Oui' : 'Non'}</span></td>
+                            <td>${g.guide || '-'}</td>
+                            <td>${g.foodCat || '-'}</td>
+                            <td>${g.beveragePackage || '-'}</td>
+                            <td>${g.mealPrice || 0}</td>
+                            <td>${g.beveragePrice || 0}</td>
+                            <td><strong>${g.total || 0}</strong></td>
+                        </tr>
+                    `).join('');
+                }
+            } catch(e) {
+                console.error('loadGroupes error:', e);
+            }
+        }
+
+        function saveClients() {
+            if (userRole !== 'admin') return;
+            const date = document.getElementById('clientDate').value;
+            if (!date) { showToast('Veuillez sélectionner une date', 'error'); return; }
+            
+            const data = {
+                date: date,
+                arrivedAdult: parseInt(document.getElementById('clientArrivedAdult').value) || 0,
+                arrivedChild: parseInt(document.getElementById('clientArrivedChild').value) || 0,
+                internesAdult: parseInt(document.getElementById('clientInternesAdult').value) || 0,
+                internesChild: parseInt(document.getElementById('clientInternesChild').value) || 0,
+                pdjAdult: parseInt(document.getElementById('clientPDJAdult').value) || 0,
+                pdjChild: parseInt(document.getElementById('clientPDJChild').value) || 0,
+                dejeunerAdult: parseInt(document.getElementById('clientDejeunerAdult').value) || 0,
+                dejeunerChild: parseInt(document.getElementById('clientDejeunerChild').value) || 0,
+                dinerAdult: parseInt(document.getElementById('clientDinerAdult').value) || 0,
+                dinerChild: parseInt(document.getElementById('clientDinerChild').value) || 0
+            };
+            
+            const clients = JSON.parse(localStorage.getItem('widiane_clients') || '[]');
+            const existingIndex = clients.findIndex(c => c.date === date);
+            
+            if (existingIndex !== -1) {
+                clients[existingIndex] = data;
+            } else {
+                clients.push(data);
+            }
+            
+            localStorage.setItem('widiane_clients', JSON.stringify(clients));
+            showToast('Données clients enregistrées !');
+            loadClients();
+        }
+
+        function loadClients() {
+            const date = document.getElementById('clientDate').value;
+            const clients = JSON.parse(localStorage.getItem('widiane_clients') || '[]');
+            const data = date ? clients.find(c => c.date === date) : null;
+            const isAdmin = userRole === 'admin';
+            
+            const fields = [
+                { id: 'clientArrivedAdult', key: 'arrivedAdult' },
+                { id: 'clientArrivedChild', key: 'arrivedChild' },
+                { id: 'clientInternesAdult', key: 'internesAdult' },
+                { id: 'clientInternesChild', key: 'internesChild' },
+                { id: 'clientPDJAdult', key: 'pdjAdult' },
+                { id: 'clientPDJChild', key: 'pdjChild' },
+                { id: 'clientDejeunerAdult', key: 'dejeunerAdult' },
+                { id: 'clientDejeunerChild', key: 'dejeunerChild' },
+                { id: 'clientDinerAdult', key: 'dinerAdult' },
+                { id: 'clientDinerChild', key: 'dinerChild' }
+            ];
+            
+            fields.forEach(f => {
+                const el = document.getElementById(f.id);
+                if (el) {
+                    el.value = data ? (data[f.key] || 0) : '';
+                    el.readOnly = !isAdmin;
+                    el.style.backgroundColor = isAdmin ? '' : '#f5f5f5';
+                }
+            });
+        }
+
+        function savePrefac() {
+            if (userRole !== 'admin') return;
+            
+            const nom = document.getElementById('prefacNom').value.trim();
+            const compte = document.getElementById('prefacCompte').value.trim();
+            
+            if (!nom || !compte) { showToast('Veuillez remplir tous les champs', 'error'); return; }
+            
+            const prefac = JSON.parse(localStorage.getItem('widiane_prefac') || '[]');
+            
+            if (editPrefacIndex !== null && editPrefacIndex !== undefined) {
+                prefac[editPrefacIndex] = { nom, compte };
+                editPrefacIndex = null;
+                document.getElementById('savePrefacBtn').textContent = 'Ajouter';
+            } else {
+                prefac.push({ nom, compte });
+            }
+            
+            localStorage.setItem('widiane_prefac', JSON.stringify(prefac));
+            document.getElementById('prefacNom').value = '';
+            document.getElementById('prefacCompte').value = '';
+            loadPrefac();
+        }
+
+        function loadPrefac() {
+            const prefac = JSON.parse(localStorage.getItem('widiane_prefac') || '[]');
+            const tbody = document.querySelector('#prefacTable tbody');
+            const mobileCards = document.getElementById('prefacMobileCards');
+            const isAdmin = userRole === 'admin';
+            
+            if (tbody) {
+                tbody.innerHTML = prefac.map((p, idx) => `
+                    <tr>
+                        <td>${p.nom}</td>
+                        <td>${p.compte}</td>
+                        <td>
+                            ${isAdmin ? `
+                                <button class="btn btn-small" onclick="editPrefac(${idx})">Modifier</button>
+                                <button class="btn btn-small btn-danger" onclick="deletePrefac(${idx})">Supprimer</button>
+                            ` : '-'}
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            if (mobileCards) {
+                if (prefac.length === 0) {
+                    mobileCards.innerHTML = '<p style="color:var(--text-soft);text-align:center;padding:20px;font-size:0.9rem;">Aucun élément</p>';
+                } else {
+                    mobileCards.innerHTML = prefac.map((p, idx) => `
+                        <div class="prefac-mobile-card">
+                            <div class="prefac-mobile-card-header">
+                                <div class="prefac-mobile-card-nom">${p.nom}</div>
+                            </div>
+                            <div class="prefac-mobile-card-body">
+                                <div class="prefac-compte-label">Compte / Chambre</div>
+                                <div class="prefac-compte-value">${p.compte}</div>
+                                ${isAdmin ? `
+                                <div style="display:flex;gap:8px;margin-top:12px;">
+                                    <button class="btn btn-small" style="flex:1;" onclick="editPrefac(${idx})">Modifier</button>
+                                    <button class="btn btn-small btn-danger" style="flex:1;" onclick="deletePrefac(${idx})">Supprimer</button>
+                                </div>` : ''}
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function editPrefac(idx) {
+            if (userRole !== 'admin') return;
+            const prefac = JSON.parse(localStorage.getItem('widiane_prefac') || '[]');
+            if (prefac[idx]) {
+                document.getElementById('prefacNom').value = prefac[idx].nom;
+                document.getElementById('prefacCompte').value = prefac[idx].compte;
+                editPrefacIndex = idx;
+                document.getElementById('savePrefacBtn').textContent = 'Enregistrer';
+            }
+        }
+
+        function deletePrefac(idx) {
+            if (userRole !== 'admin') return;
+            if (!confirm('Supprimer cet element?')) return;
+            const prefac = JSON.parse(localStorage.getItem('widiane_prefac') || '[]');
+            prefac.splice(idx, 1);
+            localStorage.setItem('widiane_prefac', JSON.stringify(prefac));
+            loadPrefac();
+        }
+
+        function loadDashboard() {
+            try {
+                const dateFilter = document.getElementById('filterDate').value;
+                const allSales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+                const sales = dateFilter ? allSales.filter(s => s.date === dateFilter) : allSales;
+                
+                const individues = sales.filter(s => s.type === 'individuel');
+                const groupes = sales.filter(s => s.type === 'groupe');
+                
+                const totalInd = individues.reduce((sum, s) => sum + parseFloat(s.total || 0), 0);
+                const totalGrp = groupes.reduce((sum, s) => sum + parseFloat(s.total || 0), 0);
+                
+                const totalIndEl = document.getElementById('totalInd');
+                const totalGrpEl = document.getElementById('totalGrp');
+                const totalGeneralEl = document.getElementById('totalGeneral');
+                const nbRepasEl = document.getElementById('nbRepas');
+                
+                if (totalIndEl) totalIndEl.textContent = totalInd.toFixed(2) + ' DH';
+                if (totalGrpEl) totalGrpEl.textContent = totalGrp.toFixed(2) + ' DH';
+                if (totalGeneralEl) totalGeneralEl.textContent = (totalInd + totalGrp).toFixed(2) + ' DH';
+                if (nbRepasEl) nbRepasEl.textContent = individues.length + groupes.length;
+                
+                const ctx = document.getElementById('revenueChart');
+                if (ctx) {
+                    const context = ctx.getContext('2d');
+                    if (revenueChart) revenueChart.destroy();
+                    revenueChart = new Chart(context, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Individuel', 'Groupe'],
+                            datasets: [{
+                                label: 'Chiffre d\'Affaires (DH)',
+                                data: [totalInd, totalGrp],
+                                backgroundColor: ['#B8963A', '#1A2332'],
+                                borderColor: ['#B8963A', '#1A2332'],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        callback: function(value) { return value + ' DH'; }
+                                    }
+                                }
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            return context.dataset.label + ': ' + context.raw.toFixed(2) + ' DH';
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+                
+                const indTable = document.querySelector('#indTable tbody');
+                if (indTable) {
+                    indTable.innerHTML = individues.map((s, idx) => {
+                        const isVal = s.validated;
+                        return `
+                        <tr>
+                            <td><span class="badge badge-indiv">${s.room || ''}</span></td>
+                            <td>${s.point || ''}</td>
+                            <td>${s.meal || ''}</td>
+                            <td><span class="badge ${s.gratuit ? 'badge-gratuit' : 'badge-pay'}">${s.gratuit ? 'Oui' : 'Non'}</span></td>
+                            <td>${s.comment || '-'}</td>
+                            <td>${s.beveragePackage || '-'}</td>
+                            <td>${s.mealPrice || 0}</td>
+                            <td>${s.beveragePrice || 0}</td>
+                            <td>${s.people || 1}</td>
+                            <td><strong>${s.total || 0}</strong></td>
+                            <td><span class="badge ${isVal ? 'badge-validated' : 'badge-pending'}">${isVal ? 'Valide' : 'En attente'}</span></td>
+                            <td>
+                                ${isVal ? '<span style="color: var(--success);">' + (s.validatedBy || '') + '</span>' : 
+                                '<button class="btn btn-small btn-success" onclick="validateSale(' + idx + ', \'individuel\')">Valider</button>'}
+                            </td>
+                        </tr>`;
+                    }).join('');
+                }
+
+                const indCards = document.getElementById('indMobileCards');
+                if (indCards) {
+                    if (individues.length === 0) {
+                        indCards.innerHTML = '<p style="color:var(--text-soft);text-align:center;padding:20px;font-size:0.9rem;">Aucun individuel</p>';
+                    } else {
+                        indCards.innerHTML = individues.map((s, idx) => {
+                            const isVal = s.validated;
+                            const statusBadge = `<span class="badge ${isVal ? 'badge-validated' : 'badge-pending'}">${isVal ? 'Valide' : 'En attente'}</span>`;
+                            const actionBtn = isVal 
+                                ? `<span style="color:var(--success);font-weight:600;">${s.validatedBy || ''}</span>`
+                                : `<button class="btn btn-success" style="min-height:48px;padding:12px 20px;" onclick="validateSale(${idx}, 'individuel')">Valider</button>`;
+                            return `<div class="m-card">
+                                <div class="m-card-header">
+                                    <div><span class="badge badge-indiv" style="margin-bottom:3px;display:inline-block;">Ch. ${s.room || ''}</span>
+                                    <div class="m-card-title">${s.point || ''}</div></div>
+                                    <div class="m-card-total">${s.total || 0} DH</div>
+                                </div>
+                                <div class="m-card-body">
+                                    <div class="m-field"><span class="m-field-label">Repas</span><span class="m-field-value">${s.meal || ''}</span></div>
+                                    <div class="m-field"><span class="m-field-label">Personnes</span><span class="m-field-value"><strong>${s.people || 1}</strong></span></div>
+                                    <div class="m-field"><span class="m-field-label">Prix Repas</span><span class="m-field-value">${s.mealPrice || 0} DH</span></div>
+                                    <div class="m-field"><span class="m-field-label">Boisson</span><span class="m-field-value">${s.beveragePackage || '-'}</span></div>
+                                    ${s.beveragePrice ? `<div class="m-field"><span class="m-field-label">Prix Boisson</span><span class="m-field-value">${s.beveragePrice} DH</span></div>` : ''}
+                                    ${s.gratuit ? `<div class="m-field"><span class="m-field-label">Gratuit</span><span class="m-field-value"><span class="badge badge-gratuit">Oui</span></span></div>` : ''}
+                                    ${s.comment ? `<div class="m-field" style="grid-column:1/-1"><span class="m-field-label">Commentaire</span><span class="m-field-value">${s.comment}</span></div>` : ''}
+                                </div>
+                                <div class="m-card-footer">${statusBadge}${actionBtn}</div>
+                            </div>`;
+                        }).join('');
+                    }
+                }
+                
+                const grpTable = document.querySelector('#grpTableDash tbody');
+                if (grpTable) {
+                    grpTable.innerHTML = groupes.map((g, idx) => {
+                        const isVal = g.validated;
+                        return `
+                        <tr>
+                            <td><span class="badge badge-groupe">${g.room || ''}</span></td>
+                            <td>${g.people || 0}</td>
+                            <td>${g.point || ''}</td>
+                            <td>${g.meal || ''}</td>
+                            <td><span class="badge ${g.gratuit ? 'badge-gratuit' : 'badge-pay'}">${g.gratuit ? 'Oui' : 'Non'}</span></td>
+                            <td>${g.guide || '-'}</td>
+                            <td>${g.foodCat || '-'}</td>
+                            <td>${g.beveragePackage || '-'}</td>
+                            <td>${g.mealPrice || 0}</td>
+                            <td>${g.beveragePrice || 0}</td>
+                            <td><strong>${g.total || 0}</strong></td>
+                            <td><span class="badge ${isVal ? 'badge-validated' : 'badge-pending'}">${isVal ? 'Valide' : 'En attente'}</span></td>
+                            <td>
+                                ${isVal ? '<span style="color:var(--success);">' + (g.validatedBy || '') + '</span>' : 
+                                '<button class="btn btn-small btn-success" onclick="validateSale(' + idx + ', \'groupe\')">Valider</button>'}
+                            </td>
+                        </tr>`;
+                    }).join('');
+                }
+
+                const grpCards = document.getElementById('grpMobileCards');
+                if (grpCards) {
+                    if (groupes.length === 0) {
+                        grpCards.innerHTML = '<p style="color:var(--text-soft);text-align:center;padding:20px;font-size:0.9rem;">Aucun groupe</p>';
+                    } else {
+                        grpCards.innerHTML = groupes.map((g, idx) => {
+                            const isVal = g.validated;
+                            const statusBadge = `<span class="badge ${isVal ? 'badge-validated' : 'badge-pending'}">${isVal ? 'Valide' : 'En attente'}</span>`;
+                            const actionBtn = isVal 
+                                ? `<span style="color:var(--success);font-weight:600;">${g.validatedBy || ''}</span>`
+                                : `<button class="btn btn-success" style="min-height:48px;padding:12px 20px;" onclick="validateSale(${idx}, 'groupe')">Valider</button>`;
+                            return `<div class="m-card">
+                                <div class="m-card-header">
+                                    <div><span class="badge badge-groupe" style="margin-bottom:3px;display:inline-block;">Groupe</span>
+                                    <div class="m-card-title">${g.room || ''}</div></div>
+                                    <div class="m-card-total">${g.total || 0} DH</div>
+                                </div>
+                                <div class="m-card-body">
+                                    <div class="m-field"><span class="m-field-label">Point de vente</span><span class="m-field-value">${g.point || ''}</span></div>
+                                    <div class="m-field"><span class="m-field-label">Repas</span><span class="m-field-value">${g.meal || ''}</span></div>
+                                    <div class="m-field"><span class="m-field-label">Personnes</span><span class="m-field-value"><strong>${g.people || 0}</strong></span></div>
+                                    <div class="m-field"><span class="m-field-label">Cat. Food</span><span class="m-field-value">${g.foodCat || '-'}</span></div>
+                                    <div class="m-field"><span class="m-field-label">Prix/pers</span><span class="m-field-value">${g.mealPrice || 0} DH</span></div>
+                                    <div class="m-field"><span class="m-field-label">Boisson</span><span class="m-field-value">${g.beveragePackage || '-'}</span></div>
+                                    ${g.beveragePrice ? `<div class="m-field"><span class="m-field-label">Prix Boisson/pers</span><span class="m-field-value">${g.beveragePrice} DH</span></div>` : ''}
+                                    ${g.guide ? `<div class="m-field" style="grid-column:1/-1"><span class="m-field-label">Guide</span><span class="m-field-value">${g.guide}</span></div>` : ''}
+                                    ${g.gratuit ? `<div class="m-field"><span class="m-field-label">Gratuit</span><span class="m-field-value"><span class="badge badge-gratuit">Oui</span></span></div>` : ''}
+                                </div>
+                                <div class="m-card-footer">${statusBadge}${actionBtn}</div>
+                            </div>`;
+                        }).join('');
+                    }
+                }
+            } catch(e) {
+                console.error('loadDashboard error:', e);
+            }
+        }
+
+        function validateSale(index, type) {
+            try {
+                const dateFilter = document.getElementById('filterDate').value;
+                const allSales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+                const sales = dateFilter ? allSales.filter(s => s.date === dateFilter) : allSales;
+                const filtered = sales.filter(s => s.type === type);
+                
+                if (filtered[index]) {
+                    filtered[index].validated = true;
+                    filtered[index].validatedBy = currentUser;
+                    filtered[index].validatedAt = new Date().toLocaleString();
+                    
+                    const targetIndex = allSales.findIndex(s => 
+                        s.date === filtered[index].date && 
+                        s.room === filtered[index].room && 
+                        s.point === filtered[index].point &&
+                        s.type === type
+                    );
+                    
+                    if (targetIndex !== -1) {
+                        allSales[targetIndex] = filtered[index];
+                        localStorage.setItem('widiane_sales', JSON.stringify(allSales));
+                        
+                        const feedback = JSON.parse(localStorage.getItem('widiane_feedback') || '[]');
+                        feedback.push({
+                            type: type,
+                            room: filtered[index].room,
+                            point: filtered[index].point,
+                            meal: filtered[index].meal,
+                            total: filtered[index].total,
+                            validatedBy: currentUser,
+                            validatedAt: new Date().toLocaleString()
+                        });
+                        localStorage.setItem('widiane_feedback', JSON.stringify(feedback));
+                        
+                        loadDashboard();
+                    }
+                }
+            } catch(e) {
+                console.error('validateSale error:', e);
+            }
+        }
+
+        function loadHistorique() {
+            try {
+                const dateFilter = document.getElementById('histDate').value;
+                const typeFilter = document.getElementById('histType').value;
+                let sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+                
+                if (dateFilter) {
+                    sales = sales.filter(s => s.date === dateFilter);
+                }
+                if (typeFilter) {
+                    sales = sales.filter(s => s.type === typeFilter);
+                }
+                
+                const tbody = document.querySelector('#histTable tbody');
+                if (tbody) {
+                    tbody.innerHTML = sales.map((s, idx) => `
+                        <tr>
+                            <td>${s.date || ''}</td>
+                            <td><span class="badge ${s.type === 'individuel' ? 'badge-indiv' : 'badge-groupe'}">${s.type === 'individuel' ? 'Indiv' : 'Groupe'}</span></td>
+                            <td><strong>${s.room || ''}</strong></td>
+                            <td>${s.point || ''}</td>
+                            <td>${s.meal || ''}</td>
+                            <td><span class="badge ${s.gratuit ? 'badge-gratuit' : 'badge-pay'}">${s.gratuit ? 'Oui' : 'Non'}</span></td>
+                            <td>${s.type === 'individuel' ? (s.comment || '-') : (s.guide || '-')}</td>
+                            <td>${s.foodCat || '-'}</td>
+                            <td>${s.beveragePackage || '-'}</td>
+                            <td>${s.mealPrice || 0}</td>
+                            <td>${s.beveragePrice || 0}</td>
+                            <td>${s.people || (s.type === 'individuel' ? 1 : 0)}</td>
+                            <td><strong>${s.total || 0}</strong></td>
+                            <td>
+                                ${userRole === 'admin' ? `
+                                    <button class="btn btn-small" onclick="editRecord(${idx})">Modifier</button>
+                                    <button class="btn btn-small btn-danger" onclick="deleteRecord(${idx})">Supprimer</button>
+                                ` : '-'}
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch(e) {
+                console.error('loadHistorique error:', e);
+            }
+        }
+
+        function editRecord(index) {
+            if (userRole !== 'admin') return;
+            const sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+            if (sales[index]) {
+                const s = sales[index];
+                editRecordIndex = index;
+                
+                if (s.type === 'individuel') {
+                    showSection('saisie');
+                    showSaisieType('individuel');
+                    document.getElementById('indDate').value = s.date || '';
+                    document.getElementById('indRoom').value = s.room || '';
+                    document.getElementById('indPoint').value = s.point || '';
+                    document.getElementById('indMeal').value = s.meal || '';
+                    document.getElementById('indFoodCat').value = s.foodCat || '';
+                    document.getElementById('indPrice').value = s.mealPrice || 0;
+                    document.getElementById('indBeveragePackage').value = s.beveragePackage || '';
+                    document.getElementById('indBeveragePrice').value = s.beveragePrice || 0;
+                    document.getElementById('indPeople').value = s.people || 1;
+                    document.getElementById('indGratuit').checked = s.gratuit || false;
+                    document.getElementById('indComment').value = s.comment || '';
+                    toggleIndBeverage();
+                    calcIndTotal();
+                } else {
+                    showSection('saisie');
+                    showSaisieType('groupe');
+                    document.getElementById('grpDate').value = s.date || '';
+                    document.getElementById('grpName').value = s.room || '';
+                    document.getElementById('grpPoint').value = s.point || '';
+                    document.getElementById('grpMeal').value = s.meal || '';
+                    document.getElementById('grpFoodCat').value = s.foodCat || '';
+                    document.getElementById('grpGuide').value = s.guide || '';
+                    document.getElementById('grpBeveragePackage').value = s.beveragePackage || '';
+                    document.getElementById('grpPrice').value = s.mealPrice || 0;
+                    document.getElementById('grpBeveragePrice').value = s.beveragePrice || 0;
+                    document.getElementById('grpPeople').value = s.people || 0;
+                    document.getElementById('grpGratuit').checked = s.gratuit || false;
+                    toggleGrpBeverage();
+                    calcGrpTotal();
+                }
+            }
+        }
+
+        function deleteRecord(index) {
+            if (userRole !== 'admin') return;
+            if (!confirm('Supprimer cet enregistrement?')) return;
+            const sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+            sales.splice(index, 1);
+            localStorage.setItem('widiane_sales', JSON.stringify(sales));
+            loadHistorique();
+            loadGroupes();
+        }
+
+        function loadFeedback() {
+            try {
+                const feedback = JSON.parse(localStorage.getItem('widiane_feedback') || '[]');
+                const list = document.getElementById('feedbackList');
+                if (list) {
+                    if (feedback.length === 0) {
+                        list.innerHTML = '<p style="color:var(--text-soft);text-align:center;padding:20px;">Aucune validation</p>';
+                    } else {
+                        list.innerHTML = feedback.slice(-20).reverse().map(f => `
+                            <div class="feedback-card">
+                                <div class="feedback-card-header">
+                                    <div class="feedback-card-left">
+                                        <span class="feedback-type-badge">${f.type === 'groupe' ? 'Groupe' : 'Individuel'}</span>
+                                        <span class="feedback-room">${f.room || ''}</span>
+                                    </div>
+                                    <div class="feedback-total">${f.total || 0} DH</div>
+                                </div>
+                                <div class="feedback-card-body">
+                                    <div class="feedback-field">
+                                        <span class="feedback-field-label">Point de Vente</span>
+                                        <span class="feedback-field-value">${f.point || '-'}</span>
+                                    </div>
+                                    <div class="feedback-field">
+                                        <span class="feedback-field-label">Repas</span>
+                                        <span class="feedback-field-value">${f.meal || '-'}</span>
+                                    </div>
+                                    <div class="feedback-field">
+                                        <span class="feedback-field-label">Validé par</span>
+                                        <span class="feedback-field-value feedback-validator">${f.validatedBy || '-'}</span>
+                                    </div>
+                                    <div class="feedback-field">
+                                        <span class="feedback-field-label">Date</span>
+                                        <span class="feedback-field-value">${f.validatedAt || '-'}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+            } catch(e) {
+                console.error('loadFeedback error:', e);
+            }
+        }
+
+        function genererRapport() {
+            try {
+                const date = document.getElementById('rapportDate').value;
+                const type = document.getElementById('rapportType').value;
+                const sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+                const clients = JSON.parse(localStorage.getItem('widiane_clients') || '[]');
+                const feedback = JSON.parse(localStorage.getItem('widiane_feedback') || '[]');
+                
+                const filteredSales = date ? sales.filter(s => s.date === date) : sales;
+                const filteredClients = date ? clients.filter(c => c.date === date) : clients;
+                const filteredFeedback = date ? feedback.filter(f => f.validatedAt && f.validatedAt.startsWith(date)) : feedback;
+                
+                const totalInd = filteredSales.filter(s => s.type === 'individuel').reduce((sum, s) => sum + parseFloat(s.total || 0), 0);
+                const totalGrp = filteredSales.filter(s => s.type === 'groupe').reduce((sum, s) => sum + parseFloat(s.total || 0), 0);
+                const totalGen = totalInd + totalGrp;
+                const nbRepas = filteredSales.length;
+                
+                let html = `<div style="font-family: serif; color: #333; font-size: 10px;">`;
+                
+                html += `
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px;">
+                        <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; text-align: center;">
+                            <div style="font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em; color: #666; margin-bottom: 5px;">Individuel</div>
+                            <div style="font-size: 1.2rem; font-weight: 600; color: #B8963A;">${totalInd.toFixed(2)} DH</div>
+                        </div>
+                        <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; text-align: center;">
+                            <div style="font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em; color: #666; margin-bottom: 5px;">Groupe</div>
+                            <div style="font-size: 1.2rem; font-weight: 600; color: #B8963A;">${totalGrp.toFixed(2)} DH</div>
+                        </div>
+                        <div style="background: #1A2332; padding: 12px; border-radius: 4px; text-align: center;">
+                            <div style="font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em; color: #B8963A; margin-bottom: 5px;">Total</div>
+                            <div style="font-size: 1.2rem; font-weight: 600; color: #B8963A;">${totalGen.toFixed(2)} DH</div>
+                        </div>
+                        <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; text-align: center;">
+                            <div style="font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em; color: #666; margin-bottom: 5px;">Repas</div>
+                            <div style="font-size: 1.2rem; font-weight: 600; color: #B8963A;">${nbRepas}</div>
+                        </div>
+                    </div>
+                `;
+                
+                if (type === 'complet' || type === 'repas') {
+                    html += `
+                        <div style="margin-bottom: 30px;">
+                            <h3 style="font-family: Cormorant Garamond, serif; font-size: 1.5rem; border-bottom: 2px solid #B8963A; padding-bottom: 10px;">Repas du ${date}</h3>
+                            <table style="width:100%;border-collapse:collapse;font-size:clamp(9px, 2.5vw, 11px);min-width:500px;">
+                                <thead>
+                                    <tr style="background:#1A2332;color:#B8963A;">
+                                        <th style="padding:8px;text-align:left;font-size:9px;">Chambre/Groupe</th>
+                                        <th style="padding:8px;text-align:left;font-size:9px;">Personnes</th>
+                                        <th style="padding:8px;text-align:left;font-size:9px;">Prix Unitaire</th>
+                                        <th style="padding:8px;text-align:left;font-size:9px;">Total</th>
+                                        <th style="padding:8px;text-align:left;font-size:9px;">Commentaire</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${filteredSales.map(s => {
+                                        const prixUnitaire = s.people > 0 ? (parseFloat(s.total || 0) / s.people).toFixed(2) : s.mealPrice || 0;
+                                        return `
+                                        <tr style="border-bottom:1px solid var(--border);">
+                                            <td><strong>${s.room || ''}</strong></td>
+                                            <td>${s.people || 0}</td>
+                                            <td>${parseFloat(prixUnitaire).toFixed(2)} DH</td>
+                                            <td><strong>${s.total || 0} DH</strong></td>
+                                            <td>${s.comment || '-'}</td>
+                                        </tr>
+                                    `}).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+                
+                if (type === 'complet' || type === 'clients') {
+                    html += `
+                        <div style="margin-bottom: 30px;">
+                            <h3 style="font-family: Cormorant Garamond, serif; font-size: 1.5rem; border-bottom: 2px solid #B8963A; padding-bottom: 10px;">Clients du ${date}</h3>
+                            ${filteredClients.map(c => `
+                                <div style="margin-top:15px;padding:clamp(10px, 3vw, 15px);border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--white);">
+                                    <h4 style="margin-bottom:10px;">Date: ${c.date}</h4>
+                                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                                        <div>Arrives Adultes: <strong>${c.arrivedAdult || 0}</strong></div>
+                                        <div>Arrives Enfants: <strong>${c.arrivedChild || 0}</strong></div>
+                                        <div>Internes Adultes: <strong>${c.internesAdult || 0}</strong></div>
+                                        <div>Internes Enfants: <strong>${c.internesChild || 0}</strong></div>
+                                        <div>PDJ Adultes: <strong>${c.pdjAdult || 0}</strong></div>
+                                        <div>PDJ Enfants: <strong>${c.pdjChild || 0}</strong></div>
+                                        <div>Dejeuner Adultes: <strong>${c.dejeunerAdult || 0}</strong></div>
+                                        <div>Dejeuner Enfants: <strong>${c.dejeunerChild || 0}</strong></div>
+                                        <div>Diner Adultes: <strong>${c.dinerAdult || 0}</strong></div>
+                                        <div>Diner Enfants: <strong>${c.dinerChild || 0}</strong></div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+                
+                if (type === 'complet' || type === 'validations') {
+                    if (filteredFeedback.length > 0) {
+                        html += `
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: Cormorant Garamond, serif; font-size: 1.5rem; border-bottom: 2px solid #B8963A; padding-bottom: 10px;">Validations du ${date}</h3>
+                                <table style="width:100%;border-collapse:collapse;font-size:clamp(9px, 2.5vw, 11px);min-width:500px;">
+                                    <thead>
+                                        <tr style="background:#1A2332;color:#B8963A;">
+                                            <th style="padding:8px;text-align:left;font-size:9px;">Type</th>
+                                            <th style="padding:8px;text-align:left;font-size:9px;">Chambre/Groupe</th>
+                                            <th style="padding:8px;text-align:left;font-size:9px;">Point</th>
+                                            <th style="padding:8px;text-align:left;font-size:9px;">Repas</th>
+                                            <th style="padding:8px;text-align:left;font-size:9px;">Total</th>
+                                            <th style="padding:8px;text-align:left;font-size:9px;">Valide par</th>
+                                            <th style="padding:8px;text-align:left;font-size:9px;">Commentaire</th>
+                                            <th style="padding:8px;text-align:left;font-size:9px;">Heure</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${filteredFeedback.map(f => `
+                                            <tr style="border-bottom:1px solid var(--border);">
+                                                <td><span style="padding:3px 6px;font-size:9px;background:${f.type === 'individuel' ? '#F5EDD6' : '#1A2332'};color:${f.type === 'individuel' ? '#1A2332' : '#B8963A'};">${f.type === 'individuel' ? 'Indiv' : 'Groupe'}</span></td>
+                                                <td><strong>${f.room || ''}</strong></td>
+                                                <td>${f.point || ''}</td>
+                                                <td>${f.meal || ''}</td>
+                                                <td><strong>${f.total || 0} DH</strong></td>
+                                                <td>${f.validatedBy || ''}</td>
+                                                <td>${f.commentaire || '-'}</td>
+                                                <td>${f.validatedAt ? f.validatedAt.split(' ')[1] : '-'}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                    }
+                }
+                
+                html += `
+                    <div style="background:#1A2332;color:#B8963A;padding:20px;border-radius:4px;text-align:center;margin-top:30px;">
+                        <h4 style="font-family: Cormorant Garamond, serif; font-size: 1.3rem;">Total General du ${date}</h4>
+                        <div style="font-size: 2rem; font-weight: 600; margin: 10px 0;">${totalGen.toFixed(2)} DH</div>
+                        <p>Individuel: ${totalInd.toFixed(2)} DH | Groupe: ${totalGrp.toFixed(2)} DH</p>
+                    </div>
+                `;
+                
+                html += '</div>';
+                
+                const rapportContent = document.getElementById('rapportContent');
+                if (rapportContent) rapportContent.innerHTML = html;
+            } catch(e) {
+                console.error('genererRapport error:', e);
+            }
+        }
+
+        function openPrintModal() {
+            const modal = document.getElementById('printModal');
+            const content = document.getElementById('printModalContent');
+            
+            const sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+            const clients = JSON.parse(localStorage.getItem('widiane_clients') || '[]');
+            const feedback = JSON.parse(localStorage.getItem('widiane_feedback') || '[]');
+            const today = new Date().toLocaleDateString('fr-FR');
+            
+            const totalInd = sales.filter(s => s.type === 'individuel').reduce((sum, s) => sum + parseFloat(s.total || 0), 0);
+            const totalGrp = sales.filter(s => s.type === 'groupe').reduce((sum, s) => sum + parseFloat(s.total || 0), 0);
+            const totalGen = totalInd + totalGrp;
+            const nbRepas = sales.length;
+            
+            let html = `<div style="font-size: 10px;">`;
+            html += `
+                <h1>Widiane Suite & Spa - Rapport Complet</h1>
+                <p style="margin-bottom: 20px; color: #666;">Genere le ${today} par ${currentUser}</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px;">
+                    <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; text-align: center;">
+                        <div style="font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em; color: #666; margin-bottom: 5px;">Individuel</div>
+                        <div style="font-size: 1.2rem; font-weight: 600; color: #B8963A;">${totalInd.toFixed(2)} DH</div>
+                    </div>
+                    <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; text-align: center;">
+                        <div style="font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em; color: #666; margin-bottom: 5px;">Groupe</div>
+                        <div style="font-size: 1.2rem; font-weight: 600; color: #B8963A;">${totalGrp.toFixed(2)} DH</div>
+                    </div>
+                    <div style="background: #1A2332; padding: 12px; border-radius: 4px; text-align: center;">
+                        <div style="font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em; color: #B8963A; margin-bottom: 5px;">Total</div>
+                        <div style="font-size: 1.2rem; font-weight: 600; color: #B8963A;">${totalGen.toFixed(2)} DH</div>
+                    </div>
+                    <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; text-align: center;">
+                        <div style="font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em; color: #666; margin-bottom: 5px;">Repas</div>
+                        <div style="font-size: 1.2rem; font-weight: 600; color: #B8963A;">${nbRepas}</div>
+                    </div>
+                </div>
+                
+                <h2>Repas Enregistres</h2>
+                <table style="font-size:10px;">
+                    <thead>
+                        <tr>
+                            <th style="font-size:9px;">Date</th>
+                            <th style="font-size:9px;">Chambre/Groupe</th>
+                            <th style="font-size:9px;">Personnes</th>
+                            <th style="font-size:9px;">Prix Unitaire</th>
+                            <th style="font-size:9px;">Total</th>
+                            <th style="font-size:9px;">Commentaire</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${sales.map(s => {
+                            const prixUnitaire = s.people > 0 ? (parseFloat(s.total || 0) / s.people).toFixed(2) : s.mealPrice || 0;
+                            return `
+                            <tr>
+                                <td>${s.date || ''}</td>
+                                <td>${s.room || ''}</td>
+                                <td>${s.people || 0}</td>
+                                <td>${parseFloat(prixUnitaire).toFixed(2)} DH</td>
+                                <td>${s.total || 0} DH</td>
+                                <td>${s.comment || '-'}</td>
+                            </tr>
+                        `}).join('')}
+                    </tbody>
+                </table>
+                
+                <h2 style="margin-top: 30px;">Clients</h2>
+                ${clients.map(c => `
+                    <div style="margin-top:10px;padding:10px;border:1px solid #ddd;border-radius:4px;">
+                        <strong>Date: ${c.date}</strong> - 
+                        Arrives: ${c.arrivedAdult || 0}/${c.arrivedChild || 0} | 
+                        Internes: ${c.internesAdult || 0}/${c.internesChild || 0}
+                    </div>
+                `).join('')}
+                
+                <h2 style="margin-top: 30px;">Validations Recentes</h2>
+                <table style="font-size:10px;">
+                    <thead>
+                        <tr>
+                            <th style="font-size:9px;">Chambre/Groupe</th>
+                            <th style="font-size:9px;">Point</th>
+                            <th style="font-size:9px;">Total</th>
+                            <th style="font-size:9px;">Valide par</th>
+                            <th style="font-size:9px;">Commentaire</th>
+                            <th style="font-size:9px;">Date/Heure</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${feedback.slice(-10).reverse().map(f => `
+                            <tr>
+                                <td>${f.room || ''}</td>
+                                <td>${f.point || ''}</td>
+                                <td>${f.total || 0} DH</td>
+                                <td>${f.validatedBy || ''}</td>
+                                <td>${f.comment || '-'}</td>
+                                <td>${f.validatedAt || ''}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            html += '</div>';
+            
+            content.innerHTML = html;
+            modal.classList.add('show');
+        }
+
+        function closePrintModal() {
+            document.getElementById('printModal').classList.remove('show');
+        }
+        
+        function printFromModal() {
+            window.print();
+        }
+        
+        function downloadRapportPDF() {
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF('p', 'mm', 'a4');
+                
+                const content = document.getElementById('rapportContent');
+                if (!content || content.innerHTML.trim() === '' || content.innerHTML.includes('Le rapport sera genere ici')) {
+                    showToast('Veuillez d\'abord générer le rapport en cliquant sur "Actualiser le rapport"', 'error');
+                    return;
+                }
+                
+                doc.html(content, {
+                    callback: function (doc) {
+                        doc.save('widiane_rapport_' + new Date().toISOString().split('T')[0] + '.pdf');
+                    },
+                    x: 15,
+                    y: 15,
+                    width: 180,
+                    windowWidth: 210
+                });
+            } catch(e) {
+                showToast('Erreur PDF. Utilisez Imprimer puis "Enregistrer en PDF"', 'error');
+                console.error('PDF error:', e);
+            }
+        }
+
+        function downloadPDF() {
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF('p', 'mm', 'a4');
+                
+                const content = document.getElementById('printModalContent');
+                doc.html(content, {
+                    callback: function (doc) {
+                        doc.save('widiane_rapport_' + new Date().toISOString().split('T')[0] + '.pdf');
+                    },
+                    x: 15,
+                    y: 15,
+                    width: 180,
+                    windowWidth: 210
+                });
+            } catch(e) {
+                showToast('Erreur PDF. Utilisez Imprimer puis "Enregistrer en PDF"', 'error');
+                console.error('PDF error:', e);
+            }
+        }
+
+        function exportData() {
+            try {
+                const data = {
+                    sales: JSON.parse(localStorage.getItem('widiane_sales') || '[]'),
+                    users: JSON.parse(localStorage.getItem('widiane_users') || '{}'),
+                    clients: JSON.parse(localStorage.getItem('widiane_clients') || '[]'),
+                    prefac: JSON.parse(localStorage.getItem('widiane_prefac') || '[]'),
+                    feedback: JSON.parse(localStorage.getItem('widiane_feedback') || '[]')
+                };
+                
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'widiane_backup_' + new Date().toISOString().split('T')[0] + '.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Données exportées avec succès !');
+            } catch(e) {
+                console.error('exportData error:', e);
+            }
+        }
+
+        function importData(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (data.sales) localStorage.setItem('widiane_sales', JSON.stringify(data.sales));
+                    if (data.users) localStorage.setItem('widiane_users', JSON.stringify(data.users));
+                    if (data.clients) localStorage.setItem('widiane_clients', JSON.stringify(data.clients));
+                    if (data.prefac) localStorage.setItem('widiane_prefac', JSON.stringify(data.prefac));
+                    if (data.feedback) localStorage.setItem('widiane_feedback', JSON.stringify(data.feedback));
+                    
+                    showToast('Données importées avec succès !');
+                    setTimeout(() => location.reload(), 1500);
+                } catch (err) {
+                    showToast('Erreur : Fichier JSON invalide', 'error');
+                }
+            };
+            reader.readAsText(file);
+            input.value = '';
+        }
+
+        function loadSampleData() {
+            fetch('widiane_data.json')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.sales) localStorage.setItem('widiane_sales', JSON.stringify(data.sales));
+                    if (data.users) localStorage.setItem('widiane_users', JSON.stringify(data.users));
+                    if (data.clients) localStorage.setItem('widiane_clients', JSON.stringify(data.clients));
+                    if (data.prefac) localStorage.setItem('widiane_prefac', JSON.stringify(data.prefac));
+                    if (data.feedback) localStorage.setItem('widiane_feedback', JSON.stringify(data.feedback));
+                    
+                    showToast('Données d\'exemple chargées !');
+                    setTimeout(() => location.reload(), 1500);
+                })
+                .catch(err => {
+                    showToast('Erreur : Fichier non trouvé.', 'error');
+                });
+        }
+
+        // Scroll progress indicator
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+            const progressBar = document.getElementById('scrollProgress');
+            if (progressBar) progressBar.style.width = progress + '%';
+        });
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+        
+        // PROFORMA functions
+        function toggleProformaUpload() {
+            const form = document.getElementById('proformaUploadForm');
+            const btn = document.getElementById('toggleProformaBtn');
+            if (form.classList.contains('hidden')) {
+                form.classList.remove('hidden');
+                btn.textContent = 'Masquer formulaire';
+            } else {
+                form.classList.add('hidden');
+                btn.textContent = 'Afficher formulaire d\'ajout';
+            }
+        }
+        
+        function loadProforma() {
+            try {
+                const proformas = JSON.parse(localStorage.getItem('widiane_proforma') || '[]');
+                const list = document.getElementById('proformaList');
+                const uploadForm = document.getElementById('proformaUploadForm');
+                const toggleBtn = document.getElementById('toggleProformaBtn');
+                
+                // Show upload form only for admin
+                if (userRole === 'admin') {
+                    uploadForm.classList.remove('hidden');
+                    toggleBtn.classList.remove('hidden');
+                } else {
+                    uploadForm.classList.add('hidden');
+                    toggleBtn.classList.add('hidden');
+                }
+                
+                if (proformas.length === 0) {
+                    list.innerHTML = '<p style="color:var(--text-soft);text-align:center;padding:20px;">Aucun fichier proforma</p>';
+                } else {
+                    list.innerHTML = proformas.map((p, index) => `
+                        <div class="proforma-card">
+                            <div class="proforma-card-inner">
+                                <div class="proforma-card-info">
+                                    <div class="proforma-card-title">📄 ${p.titre || 'Sans titre'}</div>
+                                    <div class="proforma-card-date">${p.date || ''}</div>
+                                </div>
+                                <div class="proforma-card-actions">
+                                    <button class="btn btn-secondary btn-small" onclick="downloadProforma(${index})">Télécharger</button>
+                                    ${userRole === 'admin' ? `<button class="btn btn-danger btn-small" onclick="deleteProforma(${index})">✕</button>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch(e) {
+                console.error('loadProforma error:', e);
+            }
+        }
+        
+        function uploadProforma() {
+            try {
+                const titre = document.getElementById('proformaTitre').value.trim();
+                const fileInput = document.getElementById('proformaFile');
+                
+                if (!titre) {
+                    showToast('Veuillez entrer un titre', 'error');
+                    return;
+                }
+                
+                if (!fileInput.files[0]) {
+                    showToast('Veuillez sélectionner un fichier PDF', 'error');
+                    return;
+                }
+                
+                const file = fileInput.files[0];
+                if (file.type !== 'application/pdf') {
+                    showToast('Le fichier doit être un PDF', 'error');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const proformas = JSON.parse(localStorage.getItem('widiane_proforma') || '[]');
+                    proformas.push({
+                        titre: titre,
+                        date: new Date().toLocaleDateString('fr-FR'),
+                        data: e.target.result,
+                        fileName: file.name
+                    });
+                    localStorage.setItem('widiane_proforma', JSON.stringify(proformas));
+                    
+                    showToast('Fichier ajouté avec succès !');
+                    document.getElementById('proformaTitre').value = '';
+                    fileInput.value = '';
+                    loadProforma();
+                };
+                reader.readAsDataURL(file);
+            } catch(e) {
+                console.error('uploadProforma error:', e);
+                showToast('Erreur lors de l\'ajout du fichier', 'error');
+            }
+        }
+        
+        function downloadProforma(index) {
+            try {
+                const proformas = JSON.parse(localStorage.getItem('widiane_proforma') || '[]');
+                if (proformas[index]) {
+                    const link = document.createElement('a');
+                    link.href = proformas[index].data;
+                    link.download = proformas[index].fileName || 'proforma.pdf';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+            } catch(e) {
+                console.error('downloadProforma error:', e);
+            }
+        }
+        
+        function deleteProforma(index) {
+            if (userRole !== 'admin') return;
+            if (!confirm('Supprimer ce fichier proforma?')) return;
+            
+            try {
+                const proformas = JSON.parse(localStorage.getItem('widiane_proforma') || '[]');
+                proformas.splice(index, 1);
+                localStorage.setItem('widiane_proforma', JSON.stringify(proformas));
+                loadProforma();
+            } catch(e) {
+                console.error('deleteProforma error:', e);
+            }
+        }
+    </script>
+</body>
+</html>
